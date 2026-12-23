@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { release: CollectionEntry<'releases'>['data'] }
+const { release } = Astro.props;
+const track = release.platforms.find(link => /^https:\/\/open\.spotify\.com\/track\/[A-Za-z0-9]{22}(?:[/?#]|$)/.test(link.url));
+const playerUrl = track && `https://open.spotify.com/embed/track/${new URL(track.url).pathname.split('/')[2]}?theme=0`;
+
+type PlatformGroup = { heading: string | null; links: { label: string; url: string }[] };
+
+function groupPlatforms(platforms: Props['release']['platforms'], versions: Props['release']['versions']): PlatformGroup[] {
+  const hasVersions = platforms.some(link => /\s+\([^)]+\)$/.test(link.label));
+  if (!hasVersions) return [{ heading: null, links: platforms }];
+
+  const defaultHeading = versions[0]?.label ?? 'Original';
+  const order: string[] = [];
+  const buckets = new Map<string, { label: string; url: string }[]>();
+  const add = (heading: string, item: { label: string; url: string }) => {
+    if (!buckets.has(heading)) {
+      buckets.set(heading, []);
+      order.push(heading);
+    }
+    buckets.get(heading)!.push(item);
+  };
+
+  for (const link of platforms) {
+    const match = link.label.match(/^(.*?)\s*\(([^)]+)\)$/);
+    if (match) {
+      add(match[2].trim(), { label: match[1].trim(), url: link.url });
+    } else {
+      add(defaultHeading, { label: link.label, url: link.url });
+    }
+  }
+
+  return order.map(heading => ({ heading, links: buckets.get(heading)! }));
+}
+
+const groups = groupPlatforms(release.platforms, release.versions);
+---
+{release.platforms.length > 0 && <div class="listening">
+  {playerUrl && <details class="player">
+    <summary><span class="play-disc" aria-hidden="true">▶</span>Listen here <small>Spotify</small></summary>
+    <template>
+      <iframe src={playerUrl} title={`Spotify player — ${release.englishTitle}`} width="100%" height="152" allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </template>
+    <noscript><a href={track.url}>Open this track on Spotify ↗</a></noscript>
+  </details>}
+  <details class="services">
+    <summary>Streaming platforms <span class="chevron" aria-hidden="true"></span></summary>
+    <div class="platform-groups">
+      {groups.map(group => <div class="platform-group">
+        {group.heading && <p class="platform-version">{group.heading}</p>}
+        <ul>{group.links.map(link => <li><a href={link.url}><span>{link.label}</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>)}</ul>
+      </div>)}
+    </div>
+  </details>
+</div>}
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.listening .player').forEach(player => {
+    player.addEventListener('toggle', () => {
+      if (player.open && !player.querySelector('iframe')) {
+        const template = player.querySelector('template')!;
+        player.append(template.content.cloneNode(true));
+      } else if (!player.open) {
+        player.querySelector('iframe')?.remove();
+      }
+    });
+  });
+</script>
+<style>
+  .listening { margin: 1.4rem 0 .65rem; display: flex; flex-wrap: wrap; align-items: start; gap: .3rem 1.5rem; }
+  .listening details[open] { flex: 1 0 100%; min-width: 0; }
+  .listening summary { min-height: 44px; padding: 0; gap: .65rem; }
+  .player summary { color: var(--ivory); font-weight: 600; }
+  .play-disc { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--midnight); background: var(--gold); padding-left: .12rem; font-size: .85rem; }
+  .player small { font-weight: 400; color: #c3c1be; }
+  .player iframe { display: block; margin-top: .8rem; border: 0; border-radius: .75rem; }
+  .services summary { color: #d6d0c6; }
+  .platform-groups { display: grid; gap: 1.15rem; margin: .55rem 0 .25rem; max-width: 34rem; }
+  .platform-version { margin: 0 0 .35rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .services ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .services a {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    min-height: 44px; padding: 0 .9rem;
+    border: 1px solid #2b384d; border-radius: .5rem;
+    background: rgba(17, 31, 66, .38);
+    font-size: .92rem; white-space: nowrap;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .services a:hover, .services a:focus-visible { border-color: var(--gold); background: rgba(232, 199, 123, .08); color: var(--ivory); }
+  .ext-arrow { color: var(--gold); font-size: .88rem; flex-shrink: 0; transition: transform .2s ease; }
+  .services a:hover .ext-arrow { transform: translate(2px, -2px); }
+  .services[open] .chevron { transform: rotate(225deg); }
+  @media (max-width: 30rem) {
+    .services ul { grid-template-columns: 1fr; }
+  }
+</style>

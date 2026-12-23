@@ -1,0 +1,70 @@
+---
+import { getEntry } from 'astro:content';
+import ReleaseFeature from '../components/ReleaseFeature.astro';
+import '../styles/music.css';
+import ScheduleClock from '../components/ScheduleClock.astro';
+import ArtistDates from '../components/ArtistDates.astro';
+import SignatureSong from '../components/SignatureSong.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ShowList from '../components/ShowList.astro';
+import { snapshot, shows } from '../data/schedule';
+import { artist } from '../data/site';
+
+const featuredRelease = await getEntry('releases', 'the-dark-side-of-the-moon');
+const siteUrl = new URL('/', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: artist.name,
+  alternateName: '美月星华',
+  url: siteUrl,
+  image: new URL('/og-default.png', Astro.site).href,
+  description: `${artist.name} — ${artist.roles}.`,
+  sameAs: [
+    ...artist.links.listen.map(l => l.url),
+    ...artist.links.follow.map(l => l.url),
+    ...artist.links.watch.map(l => l.url),
+  ],
+};
+---
+<BaseLayout jsonLd={jsonLd}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <section class="artist-section" id="artist" aria-labelledby="artist-heading">
+      <h2 id="artist-heading">The Artist</h2>
+      <div class="debut"><ArtistDates /></div>
+      <div class="artist-bio">
+        <p>Born in {artist.birthplace} and based in {artist.base}, {artist.name} writes, composes, and produces her own music. Her {artist.stats.recordings} original songs blend {artist.genreList}. Onstage, she brings those songs to life through precise choreography and powerful live vocals.</p>
+        <p>At the heart of her live shows is <em>{artist.theme}</em>. Each stage becomes a place where, for the length of a song, someone you miss can feel close again.</p>
+      </div>
+      <div class="home-presence">
+        <dl class="home-stats">
+          <div><dt>Original songs</dt><dd>{artist.stats.recordings}</dd></div>
+          <div><dt>Global followers</dt><dd>{artist.stats.followers}</dd></div>
+          <div><dt>Live shows</dt><dd data-show-count>{snapshot.archive.length}</dd></div>
+          <div><dt>Cities</dt><dd data-city-count>{snapshot.cities.size}</dd></div>
+        </dl>
+        <div class="home-presence-links">
+          <a class="archive-link" href="/music/">Explore music <span aria-hidden="true">→</span></a>
+          <a class="archive-link" href="/live/">Explore live shows <span aria-hidden="true">→</span></a>
+          <a class="archive-link" href="/about/">Read the story <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <SignatureSong />
+    <section class="next-shows" data-next-shows hidden={!snapshot.upcoming.length} aria-labelledby="next-heading">
+      <div class="next-heading">
+        <h2 id="next-heading">Upcoming Shows</h2>
+        <a href="/live/#upcoming">Full schedule →</a>
+      </div>
+      <ShowList group="upcoming" limit={3} shows={snapshot.upcoming.map(s => shows[s.id])} />
+    </section>
+    {featuredRelease && <ReleaseFeature release={featuredRelease} />}
+  </main>
+  <Footer />
+  <ScheduleClock />
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import { artist } from '../data/site';
+import ReleaseDate from './ReleaseDate.astro';
+
+const first = await getEntry('releases', 'because-i-love-you');
+const dates = [
+  { label: 'Idol Debut', date: artist.idolDebut },
+  { label: 'First Original Release', date: first?.data.releaseDate },
+  { label: 'Solo Debut', date: artist.soloDebut },
+];
+---
+<dl class="milestones">
+  {dates.map(({ label, date }) => date && (
+    <div><dt>{label}</dt><dd><ReleaseDate date={date} /></dd></div>
+  ))}
+</dl>
+<style>
+  .milestones { display: grid; gap: .95rem; padding: 0; margin: 0; }
+  .milestones div { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; }
+  dt { color: #d7d6d4; font-size: .9rem; }
+  dd { color: var(--gold); font: 600 1.24rem/1.3 var(--serif); margin: 0; font-variant-numeric: lining-nums; }
+  @media (min-width: 48rem) {
+    :global(.about-dates) .milestones { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    :global(.about-dates) .milestones div { flex-direction: column; align-items: center; }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import type { Show } from '../lib/shows';
+interface Props { shows: (Show & { id: number })[]; group: 'archive' | 'upcoming'; limit?: number }
+const { shows, group, limit } = Astro.props;
+const formatDate = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<ol class="show-list" data-list={group} data-limit={limit}>
+  {shows.map((show, i) => (
+    <li hidden={limit !== undefined && i >= limit} id={`show-${show.id}`} data-city={show.city.toLowerCase()}>
+      <div class="show-date">
+        <time datetime={show.date}>{formatDate.format(new Date(show.date))}</time>
+        {show.timezone && <small>{show.timezone}</small>}
+      </div>
+      <div>
+        <h3>{show.event}</h3>
+      </div>
+      <div>
+        <p>{show.city} · {show.venue}</p>
+        <div class="show-links">
+          {show.official_url && <a href={show.official_url}>Event details</a>}
+          {show.ticket_url && <a data-ticket hidden={group === 'archive'} href={show.ticket_url}>Tickets</a>}
+        </div>
+      </div>
+    </li>
+  ))}
+</ol>

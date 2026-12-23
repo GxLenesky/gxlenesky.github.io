@@ -1,0 +1,64 @@
+.release-feature, .release-lead {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center; gap: clamp(2rem, 7vw, 7rem);
+}
+.release-feature { padding: clamp(3rem, 6vw, 6rem) var(--edge); background: #0b1220; border-top: 1px solid #394657; }
+.release-feature img, .release-lead img, .release-grid img { display: block; width: 100%; height: auto; border: 1px solid #344051; }
+.original-title { display: block; color: var(--gold); font-size: 1.05rem; letter-spacing: .12em; margin: 1.25rem 0 .5rem; }
+.sleeve-section p { font: var(--prose); max-width: 58ch; }
+.sleeve-section .lyric-text:lang(zh), .sleeve-section .lyric-text:lang(ja) { font-size: 1.12rem; }
+.music-link { color: var(--gold); display: inline-flex; align-items: center; min-height: 2.8rem; }
+.music-page { max-width: 91rem; margin: auto; padding: clamp(2.4rem, 6vw, 6rem) var(--edge); }
+.music-page h1 { font-size: clamp(3.1rem, 7vw, 6.6rem); margin: 0; }
+.release-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem); list-style: none; padding: 0; margin: 2.25rem 0 0; align-items: stretch; }
+.release-grid li { display: flex; }
+.release-grid a {
+  display: flex; flex-direction: column; width: 100%; height: 100%;
+  padding: .75rem .75rem 1.05rem;
+  border-radius: .75rem;
+  border: 1px solid rgba(232, 199, 123, .14);
+  background: rgba(7, 13, 29, .54);
+  backdrop-filter: blur(8px);
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+.release-grid a:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 199, 123, .62);
+  background: rgba(13, 24, 52, .68);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .38);
+  text-decoration: none;
+}
+.cover-frame { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; border-radius: .45rem; background: #050914; }
+.cover-frame img { width: 100%; height: 100%; object-fit: cover; border: 0; transition: transform .35s ease; }
+.release-grid a:hover .cover-frame img { transform: scale(1.03); }
+.release-grid .original-title { font-size: .92rem; letter-spacing: .1em; margin: 1rem 0 .28rem; }
+.release-grid h2 { font: 600 1.6rem/1.16 var(--serif); letter-spacing: .01em; }
+.release-meta { margin-top: auto; padding-top: .75rem; min-height: 2.8rem; }
+.release-grid time { display: block; margin: 0; font-size: .88rem; color: #dcd6c8; }
+.version-note { display: block; margin-top: .22rem; color: #b7b3a8; font-size: .8rem; }
+.release-lead { margin: 1.6rem 0 clamp(3rem,7vw,6rem); }
+.release-lead h1, .release-feature h2 {
+  font: 600 clamp(2.4rem, 5.2vw, 5rem)/1.06 var(--serif);
+  letter-spacing: .005em;
+}
+.release-actions { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.sleeve-section { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 2rem; padding: 2.8rem clamp(1rem, 2.5vw, 2rem); border-top: 1px solid #e8c77b38; background: rgba(7, 13, 29, .58); backdrop-filter: blur(8px); border-radius: .35rem; margin-top: 1rem; }
+.sleeve-section h2 { font-size: clamp(1.75rem, 3.15vw, 2.8rem); }
+.sleeve-section p { margin: 0; }
+.sleeve-section p + p { margin-top: 1em; }
+.lyric-reader { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem .6rem; }
+.lyric-version { display: contents; }
+.lyric-version input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.lyric-version label { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #647083; cursor: pointer; }
+.lyric-version input:checked + label { color: var(--gold); border-color: var(--gold); }
+.lyric-version input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 3px; }
+.lyric-version .lyric-text { display: none; order: 1; flex-basis: 100%; white-space: pre-line; line-height: 1.95; }
+.lyric-version input:checked ~ .lyric-text { display: block; }
+.release-credits { margin: 0; }
+.release-credits div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid #263347; }
+.release-credits dt { color: #ccc7bb; }
+.release-credits dd { margin: 0; }
+@media (max-width: 45rem) {
+  .release-feature, .release-lead, .sleeve-section { grid-template-columns: 1fr; gap: 1.35rem; }
+  .release-feature img, .release-lead img { max-width: 26rem; }
+}

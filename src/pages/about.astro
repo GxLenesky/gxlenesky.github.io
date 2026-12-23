@@ -1,0 +1,163 @@
+---
+import ScheduleClock from '../components/ScheduleClock.astro';
+import ArtistDates from '../components/ArtistDates.astro';
+import SignatureSong from '../components/SignatureSong.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { artist } from '../data/site';
+import { snapshot } from '../data/schedule';
+import artistPhoto from '../assets/stage/stage-5-cut.webp';
+import stageFrame from '../assets/stage/stage-1-cut.webp';
+import goldenStar from '../assets/stage/portrait-4-cut.webp';
+import stageHeart from '../assets/stage/stage-7-cut.webp';
+import '../styles/pages.css';
+
+const beats = [
+  {
+    id: 'beat-1',
+    image: stageFrame,
+    alt: 'Mizuki Seika frames a view with her fingers under blue stage lights.',
+    line: 'I was born in the hush after goodbye.',
+    verse: 'At the edge of a black hole, a thousand unspoken wishes found a single voice. “Let me see you once more.”',
+  },
+  {
+    id: 'beat-2',
+    image: goldenStar,
+    alt: 'Mizuki Seika in a gold dress holding a yellow star close to her heart.',
+    line: 'I became a golden shooting star.',
+    verse: 'Every time I sing for you, I cross billions of light‑years to answer that wish. When an ocean lay between us, I crossed that, too.',
+  },
+  {
+    id: 'beat-3',
+    image: stageHeart,
+    alt: 'Mizuki Seika makes a heart with her hands for the audience.',
+    line: 'Onstage, I fold time into a song.',
+    verse: 'In the tilt of my head, in a note I hold a little longer, you recognize someone you thought you’d never see again.',
+  },
+];
+---
+<BaseLayout title="About Mizuki Seika — The Starry Night" description="Meet independent idol and singer-songwriter Mizuki Seika and discover how a wish for reunion became her signature song and the heart of her live performances." starryBackdrop>
+  <Header />
+  <main id="main" class="editorial-page">
+    <section class="editorial-hero about-intro" aria-labelledby="about-heading">
+      <div class="editorial-title">
+        <p class="theme">The artist</p>
+        <h1 id="about-heading">Mizuki Seika</h1>
+      </div>
+      <div class="cutout-wrap">
+        <img class="cutout-img" src={artistPhoto.src} width={artistPhoto.width} height={artistPhoto.height} alt="Mizuki Seika singing into a gold microphone on stage." fetchpriority="high" />
+      </div>
+      <div class="editorial-copy">
+        <p class="editorial-lead">Mizuki Seika is an independent idol, singer-songwriter, and music producer from {artist.birthplace}, now based in {artist.base}. Her {artist.stats.recordings} original songs blend {artist.genreList}.</p>
+        <p class="editorial-lead">She has performed <span data-show-count>{snapshot.archive.length}</span> shows across <span data-city-count>{snapshot.cities.size}</span> cities and built a worldwide following of {artist.stats.followers}. At the heart of every performance is a wish she shares with her audience.</p>
+        <p class="stage-wish"><a href="#lore">For one song, let us be together again.</a></p>
+        <div class="action-row">
+          <a class="btn-gold" href="/music/">Explore music →</a>
+          <a class="btn-outline" href="/live/">Live &amp; tour →</a>
+          <a class="btn-outline" href="/booking/">Press &amp; booking →</a>
+        </div>
+      </div>
+      <dl class="about-facts">
+        <div><dt>Origin</dt><dd>{artist.birthplace}</dd></div>
+        <div><dt>Based in</dt><dd>{artist.base}</dd></div>
+        <div><dt>Sound</dt><dd>{artist.genres.map((genre, i) => <span class="genre">{genre}{i < artist.genres.length - 1 && ' · '}</span>)}</dd></div>
+        <div><dt>Theme Color</dt><dd>Gold</dd></div>
+      </dl>
+      <div class="about-dates"><ArtistDates /></div>
+    </section>
+
+    <section class="story-canvas" id="lore" aria-labelledby="story-title">
+      <span class="nebula-orb nebula-one" aria-hidden="true"></span>
+      <span class="nebula-orb nebula-two" aria-hidden="true"></span>
+      <span class="nebula-orb nebula-three" aria-hidden="true"></span>
+
+      <header class="story-top">
+        <p class="story-name" lang="zh-Hans">美月星华</p>
+        <h2 id="story-title">The Starry Night</h2>
+        <p class="story-meaning">My name, Mizuki Seika, holds the beauty of the moon and the radiance of the stars.</p>
+        <dl class="name-pair">
+          <div><dt lang="zh-Hans">美</dt><dd>A beautiful dream</dd></div>
+          <div><dt lang="zh-Hans">华</dt><dd>A moment held still in time</dd></div>
+        </dl>
+      </header>
+
+      <div class="star-trail" role="group" aria-label="Story moments">
+        {beats.map((beat, i) => (
+          <>
+            {i > 0 && <span class="star-line" aria-hidden="true"></span>}
+            <button class="star-dot" type="button" data-star-target={beat.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Jump to passage ${i + 1}. ${beat.line}`} title={beat.line}>✦</button>
+          </>
+        ))}
+      </div>
+
+      <div class="story-flow">
+        {beats.map((beat, index) => (
+          <div class={`story-beat${index % 2 === 1 ? ' reverse' : ''}${index === 0 ? ' is-highlighted' : ''}`} id={beat.id}>
+            <div class="story-prose">
+              <p><strong>{beat.line}</strong></p>
+              <p>{beat.verse}</p>
+            </div>
+            <div class="cutout-wrap">
+              <img class="cutout-img" src={beat.image.src} width={beat.image.width} height={beat.image.height} alt={beat.alt} loading="lazy" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="story-star-divider">
+        <button type="button" id="promise-star" aria-label="Send a spark of starlight" aria-pressed="false">✦</button>
+      </div>
+
+      <div class="story-ending">
+        <p>Under a full moon or on the most ordinary day,<br /> the moment <em>The Starry Night</em> begins,</p>
+        <p class="reunion">we are together again.</p>
+        <p class="return">When the last note fades, I slip back into the sky.</p>
+        <blockquote cite="/music/the-starry-night/#lyrics">
+          “My orbit bends toward you beneath the starry night”
+        </blockquote>
+      </div>
+    </section>
+    <SignatureSong />
+  </main>
+  <Footer />
+  <ScheduleClock />
+  <script>
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const spawnBurst = (x: number, y: number, count = 10) => {
+      if (reduced) return;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'spark';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 28 + Math.random() * 44;
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        document.body.append(dot);
+        dot.addEventListener('animationend', () => dot.remove(), { once: true });
+      }
+    };
+
+    const starBtns = document.querySelectorAll<HTMLButtonElement>('[data-star-target]');
+    const storyBeats = document.querySelectorAll<HTMLElement>('.story-beat');
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.starTarget!;
+        starBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        storyBeats.forEach(el => el.classList.toggle('is-highlighted', el.id === targetId));
+        const rect = btn.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+        document.getElementById(targetId)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+
+    const promiseStar = document.getElementById('promise-star');
+    promiseStar?.addEventListener('click', () => {
+      promiseStar.setAttribute('aria-pressed', String(promiseStar.classList.toggle('lit')));
+      const rect = promiseStar.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+    });
+  </script>
+</BaseLayout>

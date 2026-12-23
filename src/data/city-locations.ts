@@ -1,0 +1,22 @@
+// Approximate city centres, in longitude/latitude. Counts come from shows.csv.
+export const cityLocations: Record<string, readonly [number, number]> = {
+  beijing: [116.40, 39.90],
+  chengdu: [104.07, 30.67],
+  chifeng: [118.96, 42.27],
+  chantilly: [-77.43, 38.89],
+  fairfax: [-77.31, 38.85],
+  guangzhou: [113.26, 23.13],
+  hangzhou: [120.16, 30.27],
+  hefei: [117.23, 31.82],
+  'los angeles': [-118.24, 34.05],
+  miami: [-80.19, 25.76],
+  nanjing: [118.80, 32.06],
+  'new york city': [-74.01, 40.71],
+  qingdao: [120.38, 36.07],
+  shanghai: [121.47, 31.23],
+  shenyang: [123.43, 41.81],
+  tulsa: [-95.99, 36.15],
+  'monterey park': [-118.12, 34.06],
+  newark: [-82.40, 40.06],
+  tianjin: [117.20, 39.13],
+};

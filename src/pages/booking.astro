@@ -1,0 +1,141 @@
+---
+import ScheduleClock from '../components/ScheduleClock.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { artist } from '../data/site';
+import { appearances } from '../data/appearances';
+import { snapshot } from '../data/schedule';
+import stageHeroCut from '../assets/stage/stage-3-cut.webp';
+import fullBodyCut from '../assets/stage/portrait-2-cut.webp';
+import '../styles/pages.css';
+
+const instagram = artist.links.follow.find(l => l.label === 'Instagram')!;
+const weibo = artist.links.follow.find(l => l.label === 'Weibo')!;
+---
+<BaseLayout title="Press & Booking — Mizuki Seika" description="Booking inquiries, artist biography, live videos, and press information for Mizuki Seika." starryBackdrop>
+  <Header />
+  <main id="main" class="editorial-page">
+    <section class="editorial-hero booking-hero" aria-labelledby="booking-title">
+      <div class="editorial-title">
+        <p class="theme">Mizuki Seika</p>
+        <h1 id="booking-title">Press &amp; Booking</h1>
+      </div>
+      <div class="cutout-wrap">
+        <img class="cutout-img" src={stageHeroCut.src} width={stageHeroCut.width} height={stageHeroCut.height} alt="Mizuki Seika singing on stage in a flowing white dress." fetchpriority="high" />
+      </div>
+      <div class="editorial-copy">
+        <p class="editorial-lead">Available for live performances, showcases, festivals, guest appearances, and music collaborations. Based in New York City and performing worldwide.</p>
+        <div class="action-row" id="direct-contact">
+          <a class="btn-gold" href={`mailto:${artist.bookingEmail}`} aria-label={`Email ${artist.bookingEmail}`}>{artist.bookingEmail} <span aria-hidden="true">↗</span></a>
+          <button class="btn-outline" type="button" data-copy-email={artist.bookingEmail}>Copy email</button>
+        </div>
+        <span class="copy-status" role="status"></span>
+        <div class="dm-links">
+          <span>Preferred DMs</span>
+          <a href={instagram.url}>Instagram <span aria-hidden="true">↗</span></a>
+          <a href={weibo.url}>Weibo <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="contact-note">Messages are also welcome on my <a href="#follow">other social channels</a>.</p>
+      </div>
+    </section>
+
+    <section aria-label="Key artist figures">
+      <dl class="booking-stats">
+        <div><dt>Original songs</dt><dd>{artist.stats.recordings}</dd></div>
+        <div><dt>Global followers</dt><dd>{artist.stats.followers}</dd></div>
+        <div><dt>Live shows</dt><dd data-show-count>{snapshot.archive.length}</dd></div>
+        <div><dt>Cities performed</dt><dd data-city-count>{snapshot.cities.size}</dd></div>
+      </dl>
+    </section>
+
+    <section class="booking-videos" aria-labelledby="live-videos">
+      <div class="section-head">
+        <h2 id="live-videos">Selected Live Performances</h2>
+        <div class="head-links">
+          <a href="/music/">All {artist.stats.recordings} releases →</a>
+          <a href="/live/">Live schedule →</a>
+        </div>
+      </div>
+      <ul class="reel-grid">
+        <li>
+          <a href="https://www.youtube.com/watch?v=m186TRFMsD4">
+            <span class="reel-play" aria-hidden="true">▶</span>
+            <span class="reel-copy"><span class="reel-title">The Starry Night</span><span class="reel-meta">Live Performance · YouTube</span></span>
+            <span class="reel-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=acd9XuNVkHA">
+            <span class="reel-play" aria-hidden="true">▶</span>
+            <span class="reel-copy"><span class="reel-title">The Dark Side of the Moon</span><span class="reel-meta">Live Performance · YouTube</span></span>
+            <span class="reel-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=54cEw1DyCVg">
+            <span class="reel-play" aria-hidden="true">▶</span>
+            <span class="reel-copy"><span class="reel-title">On the Origin of Species</span><span class="reel-meta">Live Performance · YouTube</span></span>
+            <span class="reel-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <div class="booking-info">
+      <section aria-labelledby="appearances">
+        <h2 id="appearances">Selected Appearances</h2>
+        <p class="theme">United States</p>
+        <ul class="appearances">
+          {appearances.map(item => <li>
+            <time datetime={item.year}>{item.year}</time>
+            <strong>{item.title}</strong>
+            <span>{item.location}</span>
+          </li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="formats">
+        <h2 id="formats">Live Sets</h2>
+        <dl class="set-details">
+          <div><dt>Performance Formats</dt><dd>Live vocals and choreography for original songs and covers.</dd></div>
+          <div><dt>Performance Languages</dt><dd>English, Chinese, and Japanese</dd></div>
+          <div><dt>Set Duration</dt><dd>15–40 minutes</dd></div>
+        </dl>
+        <a class="request-kit" href={`mailto:${artist.bookingEmail}?subject=Live%20performance%20inquiry`}>Discuss a performance ↗</a>
+      </section>
+    </div>
+
+    <div class="press-kit-row">
+      <div class="cutout-wrap">
+        <img class="cutout-img" src={fullBodyCut.src} width={fullBodyCut.width} height={fullBodyCut.height} alt="Mizuki Seika in a silver butterfly stage outfit." loading="lazy" />
+      </div>
+      <div>
+        <section aria-labelledby="quick-bio">
+          <h2 id="quick-bio">Press Bio</h2>
+          <p class="press-bio">Mizuki Seika is an independent idol, singer-songwriter, and music producer from {artist.birthplace}, now based in {artist.base}. Blending {artist.genreList}, she has released {artist.stats.recordings} original songs worldwide, built a global following of {artist.stats.followers}, and performed across <span data-city-count>{snapshot.cities.size}</span> cities. Through vocals, choreography, and her celestial stage concept <em>The Starry Night</em>, she turns every live set into a shared space for longing and reunion.</p>
+        </section>
+        <section aria-labelledby="press-assets">
+          <h2 id="press-assets">Press Kit &amp; Technical Materials</h2>
+          <p class="press-bio">For the electronic press kit (EPK), high-resolution photos, official logos, or technical requirements, please contact us by email. Please include your event date, city, venue, and preferred format.</p>
+          <a class="request-kit" href={`mailto:${artist.bookingEmail}?subject=Press%20kit%20request`}>Request the EPK by email <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <ScheduleClock />
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+    const status = document.querySelector<HTMLElement>('.copy-status');
+    btn?.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail!;
+      try {
+        await navigator.clipboard.writeText(email);
+        if (status) status.textContent = 'Email copied to clipboard.';
+      } catch {
+        if (status) status.textContent = `Copy manually: ${email}`;
+      }
+      window.setTimeout(() => { if (status) status.textContent = ''; }, 3000);
+    });
+  </script>
+</BaseLayout>

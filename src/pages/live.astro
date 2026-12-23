@@ -1,0 +1,29 @@
+---
+import ScheduleClock from '../components/ScheduleClock.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import TourMap from '../components/TourMap.astro';
+import ShowList from '../components/ShowList.astro';
+import { snapshot, shows } from '../data/schedule';
+---
+<BaseLayout title="Live & Tour — Mizuki Seika" description="Upcoming shows and past performances by Mizuki Seika." starryBackdrop>
+  <Header />
+  <main id="main" class="live-page">
+    <h1>Live &amp; Tour</h1>
+    <TourMap />
+    <section>
+      <h2 id="upcoming">Upcoming shows</h2>
+      <ShowList group="upcoming" shows={snapshot.upcoming.map(s => shows[s.id])} />
+      <p data-empty="upcoming" hidden={snapshot.upcoming.length > 0} class="empty-list">No upcoming shows announced.</p>
+    </section>
+    <section>
+      <h2 id="archive">Performance archive</h2>
+      <p class="archive-selection" aria-live="polite"></p>
+      <ShowList group="archive" shows={snapshot.archive.map(s => shows[s.id])} />
+      <p data-empty="archive" hidden={snapshot.archive.length > 0} class="empty-list">No archive entries published yet.</p>
+    </section>
+  </main>
+  <Footer />
+  <ScheduleClock />
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import ReleaseDate from '../../components/ReleaseDate.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import '../../styles/music.css';
+const releases = (await getCollection('releases')).sort((a,b) => (b.data.releaseDate ?? '').localeCompare(a.data.releaseDate ?? '') || a.id.localeCompare(b.id));
+---
+<BaseLayout title="Music — Mizuki Seika" description="Explore Mizuki Seika’s original releases, lyrics and live performances." starryBackdrop>
+  <Header />
+  <main id="main" class="music-page">
+    <h1>Music</h1>
+    <ul class="release-grid">
+      {releases.map(({id, data}) => <li><a href={`/music/${id}/`}>
+        <div class="cover-frame"><img src={data.cover.src} width={data.cover.width} height={data.cover.height} alt={data.coverAlt} /></div>
+        <span class="original-title" lang={data.titleLanguage}>{data.title}</span>
+        <h2>{data.englishTitle}</h2>
+        <div class="release-meta">
+          {data.releaseDate && <ReleaseDate date={data.releaseDate} />}
+          {data.versions.length > 1 && <span class="version-note">{data.versions.map(v => v.label).join(' · ')}</span>}
+        </div>
+      </a></li>)}
+    </ul>
+  </main>
+  <Footer />
+</BaseLayout>

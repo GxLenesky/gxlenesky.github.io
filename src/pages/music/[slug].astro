@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import ReleaseListening from '../../components/ReleaseListening.astro';
+import ReleaseDate from '../../components/ReleaseDate.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import '../../styles/music.css';
+
+export async function getStaticPaths() {
+  return (await getCollection('releases')).map(({ id, data }) => ({ params: { slug: id }, props: { release: data } }));
+}
+const { release: r } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicRecording',
+  name: r.englishTitle,
+  alternateName: r.title,
+  url: pageUrl,
+  image: new URL(r.cover.src, Astro.site).href,
+  byArtist: {
+    '@type': 'Person',
+    name: 'Mizuki Seika',
+    alternateName: r.artist,
+    url: new URL('/', Astro.site).href,
+  },
+  ...(r.releaseDate ? { datePublished: r.releaseDate } : {}),
+  ...(r.genre ? { genre: r.genre } : {}),
+  ...(r.platforms.length ? { sameAs: r.platforms.map(p => p.url) } : {}),
+};
+---
+<BaseLayout title={`${r.title} · ${r.englishTitle} — Mizuki Seika`} description={`${r.englishTitle} by ${r.artist}. Listen to the release and read the story and lyrics.`} socialImage={r.cover.src} socialImageAlt={r.coverAlt} ogType="music.song" jsonLd={jsonLd} starryBackdrop>
+  <Header />
+  <main id="main" class="music-page">
+    <a class="music-link" href="/music/">← All music</a>
+    <div class="release-lead">
+      <img src={r.cover.src} width={r.cover.width} height={r.cover.height} alt={r.coverAlt} fetchpriority="high" />
+      <div>
+        {(r.genre || r.releaseDate) && <p class="theme">{r.genre}{r.releaseDate && <ReleaseDate date={r.releaseDate} />}</p>}
+        <p class="original-title" lang={r.titleLanguage}>{r.title}</p>
+        <h1>{r.englishTitle}</h1>
+        <ReleaseListening release={r} />
+        <div class="release-actions">
+          {r.lyrics.length > 0 && <a class="music-link" href="#lyrics">Read lyrics ↓</a>}
+          {r.liveVideo && <a class="music-link" href={r.liveVideo}>Watch live performance ↗</a>}
+          {r.officialVideo && <a class="music-link" href={r.officialVideo}>Official music video ↗</a>}
+        </div>
+
+      </div>
+    </div>
+    {r.story && <section class="sleeve-section"><h2>Behind the song</h2><div>
+      {r.story.split(/\n\s*\n/).map(paragraph => <p>{paragraph}</p>)}
+    </div></section>}
+    {r.lyrics.length > 0 && <section class="sleeve-section" id="lyrics"><h2>Lyrics</h2><div class="lyric-reader">
+      {r.lyrics.map((version, i) => <div class="lyric-version">
+        <input type="radio" id={`lyrics-${i}`} name="lyric-language" checked={i === 0} aria-controls={`text-${i}`} />
+        <label for={`lyrics-${i}`} lang={version.language}>{version.label}</label>
+        <p class="lyric-text" id={`text-${i}`} lang={version.language}>{version.text}</p>
+      </div>)}
+    </div></section>}
+    {(r.versions.length > 0 || r.credits.length > 0 || r.catalog || r.upc) && <section class="sleeve-section"><h2>Release details</h2><dl class="release-credits">
+      {r.versions.map(version => <div><dt>{version.label}</dt><dd>{version.releaseDate ? <ReleaseDate date={version.releaseDate} /> : 'Included'}</dd></div>)}
+      {r.credits.map(credit => <div><dt>{credit.role}</dt><dd>{credit.name}</dd></div>)}
+      {r.catalog && <div><dt>Catalog</dt><dd>{r.catalog}</dd></div>}
+      {r.upc && <div><dt>UPC</dt><dd>{r.upc}</dd></div>}
+    </dl></section>}
+  </main>
+  <Footer />
+</BaseLayout>

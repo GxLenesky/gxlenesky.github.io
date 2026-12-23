@@ -1,0 +1,27 @@
+---
+import { artist } from '../data/site';
+import sky from '../assets/starry-night.webp';
+import portrait from '../assets/life-1-cutout.webp';
+import logo from '../assets/seika-logo.webp';
+---
+<section class="hero" aria-labelledby="artist-name">
+  <img class="sky" src={sky.src} width={sky.width} height={sky.height} alt="" />
+  <div class="shade"></div>
+  <img class="portrait" src={portrait.src} width={portrait.width} height={portrait.height} alt="" fetchpriority="high" />
+  <div class="hero-copy">
+    <p class="theme">{artist.theme}</p>
+    <h1 id="artist-name"><img src={logo.src} width={logo.width} height={logo.height} alt={artist.name} /></h1>
+    <p class="roles">
+      {artist.roles.split(' · ').map((role, i) => <span>{i > 0 && <span class="role-divider"> · </span>}{role}</span>)}
+    </p>
+    <div class="actions">
+      <details class="listen">
+        <summary class="primary">Listen <span aria-hidden="true" class="chevron"></span></summary>
+        <ul>
+          {artist.links.listen.map(link => <li><a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a></li>)}
+        </ul>
+      </details>
+      <a class="research-link" href="/quant/">Quant &amp; Research <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

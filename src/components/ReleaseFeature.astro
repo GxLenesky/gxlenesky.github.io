@@ -1,0 +1,20 @@
+---
+import ReleaseListening from './ReleaseListening.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { release: CollectionEntry<'releases'> }
+const { release } = Astro.props;
+const { title, englishTitle, titleLanguage, cover, coverAlt } = release.data;
+const href = `/music/${release.id}/`;
+---
+<section class="release-feature" aria-labelledby="featured-release">
+  <a href={href} aria-label={englishTitle}><img src={cover.src} alt={coverAlt} width={cover.width} height={cover.height} loading="lazy" /></a>
+  <div>
+    <p class="theme">Featured release</p>
+    <p class="original-title" lang={titleLanguage}>{title}</p>
+    <h2 id="featured-release">{englishTitle}</h2>
+    <ReleaseListening release={release.data} />
+    <div class="release-actions">
+      <a class="music-link" href={href}>Explore the release →</a>
+    </div>
+  </div>
+</section>

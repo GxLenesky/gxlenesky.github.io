@@ -1,0 +1,59 @@
+---
+import { clocks } from '../data/schedule';
+---
+<span hidden data-show-clocks={JSON.stringify(clocks)}></span>
+<script>
+  import { scheduleView, type ShowClock } from '../lib/schedule-view';
+  const source = document.querySelector<HTMLElement>('[data-show-clocks]');
+  if (source) {
+    const clocks: ShowClock[] = JSON.parse(source.dataset.showClocks!);
+    let timer: number;
+    function refresh() {
+      window.clearTimeout(timer);
+      const now = Date.now();
+      const view = scheduleView(clocks, now);
+      for (const node of document.querySelectorAll('[data-show-count]')) node.textContent = String(view.archive.length);
+      for (const node of document.querySelectorAll('[data-city-count]')) node.textContent = String(view.cities.size);
+
+      const preview = document.querySelector<HTMLElement>('[data-next-shows]');
+      if (preview) preview.hidden = !view.upcoming.length;
+      for (const group of ['archive', 'upcoming'] as const) {
+        const list = document.querySelector<HTMLOListElement>(`[data-list="${group}"]`);
+        if (!list) continue;
+        const entries = view[group];
+        const limit = Number(list.dataset.limit ?? Infinity);
+        // A preview has no archive to move expired rows into.
+        if (preview) for (const row of list.children) row.toggleAttribute('hidden', true);
+        entries.forEach(({ id }, i) => {
+          const row = document.getElementById(`show-${id}`)!;
+          if (!row) return;
+          if (row !== list.children[i]) list.insertBefore(row, list.children[i] ?? null);
+          if (group === 'upcoming') row.hidden = i >= limit;
+          row.querySelector('[data-ticket]')?.toggleAttribute('hidden', group === 'archive');
+        });
+        document.querySelector(`[data-empty="${group}"]`)?.toggleAttribute('hidden', entries.length > 0);
+      }
+      document.querySelector('.tour-atlas')?.toggleAttribute('hidden', !view.archive.length);
+      for (const item of document.querySelectorAll<HTMLElement | SVGGElement>('[data-map-city]')) {
+        const city = view.cities.get(item.dataset.mapCity!);
+        item.toggleAttribute(item instanceof SVGElement ? 'data-empty-city' : 'hidden', !city);
+        if (!city) continue;
+        const link = item.querySelector('a')!;
+        link.setAttribute('href', `#show-${city.first}`);
+        const count = link.querySelector('span');
+        if (count) count.textContent = String(city.count);
+        const title = link.querySelector('title');
+        if (title) {
+          title.textContent = `${clocks[city.first].city} · ${city.count}`;
+          link.setAttribute('aria-label', title.textContent);
+        }
+      }
+      document.dispatchEvent(new Event('schedule-updated'));
+      const next = Math.min(...view.upcoming.map(show => show.archiveAt));
+      if (Number.isFinite(next)) timer = window.setTimeout(refresh, Math.min(next - now, 86400000));
+    }
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  }
+</script>

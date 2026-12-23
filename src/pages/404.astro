@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/pages.css';
+
+const links = [
+  { label: 'Home', url: '/' },
+  { label: 'About', url: '/about/' },
+  { label: 'Music', url: '/music/' },
+  { label: 'Live', url: '/live/' },
+  { label: 'Gallery', url: '/gallery/' },
+  { label: 'Quant & Research', url: '/quant/' },
+];
+---
+<BaseLayout
+  title="Page Not Found — Mizuki Seika"
+  description="The page you are looking for could not be found."
+  noindex
+  starryBackdrop
+>
+  <Header />
+  <main id="main" class="editorial-page not-found">
+    <section class="glass-panel not-found-card" aria-labelledby="not-found-title">
+      <p class="theme">404 · Off the Star Chart</p>
+      <h1 id="not-found-title">Page Not Found</h1>
+      <p class="editorial-lead">This page may have moved or does not exist. Choose a destination below to return to the site.</p>
+      <nav class="not-found-links" aria-label="Site destinations">
+        {links.map((link, i) => (
+          <a class={i === 0 ? 'btn-gold' : 'btn-outline'} href={link.url}>{link.label}</a>
+        ))}
+      </nav>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .not-found {
+    min-height: calc(100svh - var(--header-height, 4.75rem) - 14rem);
+    display: grid;
+    place-items: center;
+  }
+  .not-found-card {
+    width: min(100%, 44rem);
+    text-align: center;
+  }
+  .not-found-card .theme { justify-content: center; }
+  .not-found-card .theme::before { display: none; }
+  .not-found-card .editorial-lead { margin: 0 auto; }
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin-top: 2rem;
+  }
+</style>
