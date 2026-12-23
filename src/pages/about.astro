@@ -19,21 +19,30 @@ const beats = [
     image: stageFrame,
     alt: 'Mizuki Seika frames a view with her fingers under blue stage lights.',
     line: 'I was born in the hush after goodbye.',
-    verse: 'At the edge of a black hole, a thousand unspoken wishes found a single voice. “Let me see you once more.”',
+    paragraphs: [
+      'The train is gone, but your hand is still raised. Years later, a familiar song begins and you turn to share it with someone who is no longer there.',
+      'At the edge of a black hole, a thousand such longings found a voice. The first words I ever heard were “Let me see you once more.”',
+    ],
   },
   {
     id: 'beat-2',
     image: goldenStar,
     alt: 'Mizuki Seika in a gold dress holding a yellow star close to her heart.',
-    line: 'I became a golden shooting star.',
-    verse: 'Every time I sing for you, I cross billions of light‑years to answer that wish. When an ocean lay between us, I crossed that, too.',
+    line: 'I chose gold so you could find me.',
+    paragraphs: [
+      'To answer you, I became a shooting star. On my way to every stage, I cross billions of light‑years against the current of time, trailing a thread of gold through the dark.',
+      'I crossed an ocean to sing for you. And there you were in the crowd, holding up a little light of your own.',
+    ],
   },
   {
     id: 'beat-3',
     image: stageHeart,
     alt: 'Mizuki Seika makes a heart with her hands for the audience.',
     line: 'Onstage, I fold time into a song.',
-    verse: 'In the tilt of my head, in a note I hold a little longer, you recognize someone you thought you’d never see again.',
+    paragraphs: [
+      'The first notes open a passage between two worlds. Perhaps it’s the tilt of my head, or the way my hand lingers in the air. Suddenly, in the stage lights, you recognize the one you miss.',
+      'They may be half a world away, or live only in memory. For the length of a song, they’re here. And this time, they wave back.',
+    ],
   },
 ];
 ---
@@ -49,7 +58,7 @@ const beats = [
         <img class="cutout-img" src={artistPhoto.src} width={artistPhoto.width} height={artistPhoto.height} alt="Mizuki Seika singing into a gold microphone on stage." fetchpriority="high" />
       </div>
       <div class="editorial-copy">
-        <p class="editorial-lead">Mizuki Seika is an independent idol, singer-songwriter, and music producer from {artist.birthplace}, now based in {artist.base}. Her {artist.stats.recordings} original songs blend {artist.genreList}.</p>
+        <p class="editorial-lead">Mizuki Seika is an independent idol, singer‑songwriter, and music producer from {artist.birthplace}, now based in {artist.base}. Her {artist.stats.recordings} original songs blend {artist.genreList}.</p>
         <p class="editorial-lead">She has performed <span data-show-count>{snapshot.archive.length}</span> shows across <span data-city-count>{snapshot.cities.size}</span> cities and built a worldwide following of {artist.stats.followers}. At the heart of every performance is a wish she shares with her audience.</p>
         <p class="stage-wish"><a href="#lore">For one song, let us be together again.</a></p>
         <div class="action-row">
@@ -96,7 +105,7 @@ const beats = [
           <div class={`story-beat${index % 2 === 1 ? ' reverse' : ''}${index === 0 ? ' is-highlighted' : ''}`} id={beat.id}>
             <div class="story-prose">
               <p><strong>{beat.line}</strong></p>
-              <p>{beat.verse}</p>
+              {beat.paragraphs.map(paragraph => <p>{paragraph}</p>)}
             </div>
             <div class="cutout-wrap">
               <img class="cutout-img" src={beat.image.src} width={beat.image.width} height={beat.image.height} alt={beat.alt} loading="lazy" />
@@ -112,9 +121,10 @@ const beats = [
       <div class="story-ending">
         <p>Under a full moon or on the most ordinary day,<br /> the moment <em>The Starry Night</em> begins,</p>
         <p class="reunion">we are together again.</p>
-        <p class="return">When the last note fades, I slip back into the sky.</p>
+        <p class="return">When the last note fades, I return to the sky. Your light will guide me back.</p>
         <blockquote cite="/music/the-starry-night/#lyrics">
-          “My orbit bends toward you beneath the starry night”
+          <span>Our story lives as ages beyond our sight</span>
+          <span>Till we meet again beneath the starry night</span>
         </blockquote>
       </div>
     </section>
@@ -149,7 +159,11 @@ const beats = [
         storyBeats.forEach(el => el.classList.toggle('is-highlighted', el.id === targetId));
         const rect = btn.getBoundingClientRect();
         spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
-        document.getElementById(targetId)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        const target = document.getElementById(targetId);
+        if (target) {
+          const room = window.innerHeight - (document.querySelector('.masthead')?.clientHeight ?? 0) - 16;
+          target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: target.offsetHeight > room ? 'start' : 'center' });
+        }
       });
     });
 

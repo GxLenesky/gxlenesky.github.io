@@ -180,6 +180,7 @@ body:has(.editorial-page) .starry-backdrop::after {
 .about-facts .genre { white-space: nowrap; }
 .about-facts dt { font-size: .73rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 .about-facts dd { margin: 0; font: 600 clamp(1.18rem, 1.7vw, 1.5rem)/1.25 var(--serif); }
+.about-intro .cutout-img { max-height: clamp(29rem, 44vw, 39rem); }
 .about-intro .editorial-lead + .editorial-lead { margin-top: .8em; }
 .about-intro .stage-wish {
   margin: .75em 0 0;
@@ -257,40 +258,39 @@ body:has(.editorial-page) .starry-backdrop::after {
   transform: scale(1.35);
 }
 
-.story-flow { position: relative; z-index: 1; display: grid; gap: clamp(2rem, 3.2vw, 3rem); }
+.story-flow { position: relative; z-index: 1; display: grid; gap: clamp(2.6rem, 4.2vw, 4rem); }
 .story-beat {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  gap: clamp(1.8rem, 5vw, 4.2rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.4vw, 3.25rem);
   align-items: center;
-  padding-inline: min(2vw, 1.6rem);
 }
-.story-beat.reverse { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
 .story-beat.reverse .cutout-wrap { order: -1; }
 .story-beat.is-highlighted .story-prose { text-shadow: 0 0 28px rgba(232, 199, 123, .22); }
 .story-beat.is-highlighted .cutout-wrap::before { opacity: 1; transform: scale(1.12); transition: transform .6s ease; }
 
-.story-prose { max-width: 32rem; justify-self: center; }
+.story-prose { max-width: 33rem; justify-self: center; }
 .story-prose p {
   font: var(--prose);
-  line-height: 1.55;
-  color: #ebe6dc;
+  font-size: clamp(1.22rem, 1.55vw, 1.42rem);
+  line-height: 1.5;
+  color: #f1eadd;
   margin: 0;
 }
 .story-prose p:first-child { text-wrap: balance; }
 .story-prose strong {
   display: block;
   color: var(--gold);
-  font: 600 clamp(2rem, 2.85vw, 2.75rem)/1.12 var(--serif);
+  font: 600 clamp(1.95rem, 2.75vw, 2.6rem)/1.12 var(--serif);
 }
-.story-prose p + p { margin-top: .85em; }
-#beat-1 .cutout-img { width: min(100%, 28rem); mask-image: linear-gradient(black 70%, transparent); }
+.story-prose p + p { margin-top: .8em; }
+#beat-1 .cutout-img { width: 100%; mask-image: linear-gradient(black 72%, transparent); }
 #beat-2 .cutout-img {
-  max-height: 23rem;
+  max-height: clamp(28rem, 39vw, 34rem);
   mask-image: linear-gradient(black 75%, transparent 98%), linear-gradient(90deg, transparent, black 7% 95%, transparent);
   mask-composite: intersect;
 }
-#beat-3 .cutout-img { max-height: 22rem; mask-image: linear-gradient(black 78%, transparent 100%); }
+#beat-3 .cutout-img { max-height: clamp(27rem, 37vw, 32rem); mask-image: linear-gradient(black 78%, transparent 100%); }
 
 .story-star-divider {
   position: relative; z-index: 1;
@@ -311,12 +311,27 @@ body:has(.editorial-page) .starry-backdrop::after {
 }
 .story-ending p { margin: 0; font: 500 clamp(1.35rem, 2.1vw, 1.9rem)/1.4 var(--serif); text-wrap: balance; }
 .story-ending .reunion { color: var(--gold); font: italic 600 clamp(2rem, 3.5vw, 3.35rem)/1.22 var(--serif); }
-.story-ending .return { margin-top: 1.65rem; font-size: clamp(1.16rem, 1.5vw, 1.35rem); color: #d1cbd0; }
+.story-ending .return {
+  max-width: 49ch;
+  margin: 1.5rem auto 0;
+  font-size: clamp(1.22rem, 1.55vw, 1.42rem);
+  color: #e2dcd2;
+}
 .story-ending blockquote {
-  margin: .4rem 0 0; text-wrap: balance;
-  font: italic 500 clamp(1.22rem, 1.72vw, 1.55rem)/1.4 var(--serif);
+  margin: 0;
+  font: italic 600 clamp(1.6rem, 2.5vw, 2.25rem)/1.4 var(--serif);
   color: var(--ivory);
 }
+.story-ending blockquote::before {
+  content: '';
+  display: block;
+  width: 7rem;
+  height: 1px;
+  margin: clamp(1.6rem, 3vw, 2.5rem) auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.story-ending blockquote span { display: block; text-wrap: balance; }
+.story-ending blockquote span + span { color: var(--gold); }
 
 /* Stardust click burst */
 .spark {
@@ -345,18 +360,18 @@ body:has(.editorial-page) .starry-backdrop::after {
   .reel-grid { gap: .8rem; }
   .reel-grid a { padding: 1.25rem .85rem; gap: .7rem; }
   .press-kit-row { grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); }
-  .story-beat { padding-inline: 0; }
+  .about-intro { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); }
 }
 @media (max-width: 54rem) {
   .reel-grid { grid-template-columns: 1fr; }
   .reel-grid a { padding: 1rem 1.25rem; }
   .about-facts { grid-template-columns: repeat(2, 1fr); }
-  .story-beat, .story-beat.reverse { grid-template-columns: 1fr; max-width: 36rem; margin: auto; gap: 1.5rem; }
+  .story-beat { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin: auto; gap: 1.35rem; }
   .story-beat .cutout-wrap { order: -1; }
-  .story-prose { text-align: center; }
-  .story-prose p + p { text-wrap: balance; margin-top: .7em; }
-  #beat-1 .cutout-img { width: min(92%, 21rem); }
-  #beat-2 .cutout-img, #beat-3 .cutout-img { max-height: min(65vw, 17rem); }
+  .story-prose strong { text-align: center; font-size: clamp(1.95rem, 6vw, 2.45rem); }
+  #beat-1 .cutout-img { width: min(100%, 32rem); }
+  #beat-2 .cutout-img { max-height: min(94vw, 28rem); }
+  #beat-3 .cutout-img { max-height: min(89vw, 26.5rem); }
   .story-flow { gap: 3.25rem; }
   .star-trail { margin-bottom: 1.25rem; }
 }
@@ -367,7 +382,12 @@ body:has(.editorial-page) .starry-backdrop::after {
     grid-template-areas: 'title image' 'copy copy';
     column-gap: .5rem;
   }
-  .about-intro { grid-template-areas: 'title image' 'copy copy' 'facts facts'; }
+  .about-intro {
+    grid-template-areas: 'title image' 'copy copy' 'facts facts';
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  }
+  .about-intro .cutout-wrap { margin-right: calc(-.65 * var(--edge)); }
+  .editorial-hero.about-intro .cutout-img { max-height: 22rem; }
   .editorial-title { align-self: center; }
   .editorial-page .theme { font-size: .7rem; letter-spacing: .12em; }
   .editorial-title .theme::before { display: none; }
@@ -403,4 +423,6 @@ body:has(.editorial-page) .starry-backdrop::after {
   .dm-links > span { font-size: .8rem; }
   .reel-grid a { padding-inline: .9rem; }
   .story-ending br { display: none; }
+  .story-ending blockquote { font-size: clamp(1rem, 4.72vw, 1.6rem); }
+  .story-ending blockquote span + span { margin-top: .25rem; }
 }
