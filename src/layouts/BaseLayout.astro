@@ -16,7 +16,7 @@ interface Props {
 }
 
 const {
-  socialImage = '/og-default.png',
+  socialImage = '/og-default.jpg',
   socialImageAlt,
   ogType = 'website',
   siteName = artist.name,
@@ -29,7 +29,7 @@ const {
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const resolvedSocialImage = socialImage ? new URL(socialImage, Astro.site).href : null;
-const resolvedSocialAlt = socialImageAlt ?? (socialImage === '/og-default.png' ? `${artist.name} golden logo on black` : title);
+const resolvedSocialAlt = socialImageAlt ?? (socialImage === '/og-default.jpg' ? `Portrait of ${artist.name}` : title);
 ---
 <!doctype html>
 <html lang="en">

@@ -21,7 +21,7 @@ const jsonLd = {
   name: artist.name,
   alternateName: '美月星华',
   url: siteUrl,
-  image: new URL('/og-default.png', Astro.site).href,
+  image: new URL('/og-default.jpg', Astro.site).href,
   description: `${artist.name} — ${artist.roles}.`,
   sameAs: [
     ...artist.links.listen.map(l => l.url),
