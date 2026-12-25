@@ -81,7 +81,6 @@ const weibo = artist.links.follow.find(l => l.label === 'Weibo')!;
     <div class="booking-info">
       <section aria-labelledby="appearances">
         <h2 id="appearances">Selected Appearances</h2>
-        <p class="theme">United States</p>
         <ul class="appearances">
           {appearances.map(item => <li>
             <time datetime={item.year}>{item.year}</time>

@@ -41,14 +41,14 @@ const tracks = ['Chinese', 'English'].map(language => ({
   .song-copy { container-type: inline-size; }
   .signature .theme { margin: 0 0 clamp(.8rem, 1.5vw, 1.4rem); }
   .signature .song-copy h2 { font-size: min(16.5cqw, 108px); line-height: 1; color: var(--ivory); }
-  .song-links { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .6rem; }
+  .song-links { display: flex; flex-wrap: wrap; gap: .35rem clamp(1.85rem, 3vw, 2.75rem); margin-top: 1.15rem; }
   @media (max-width: 719px) {
     .signature { grid-template-columns: min(100%, 28rem); text-align: center; gap: 2.2rem; padding: 3rem 1rem 2rem; }
     .artwork { width: 56%; justify-self: center; }
     .song-links { justify-content: center; margin: 0; }
   }
   @container (max-width: 490px) {
-    .song-links { display: grid; grid-template-columns: max-content max-content; gap: 0 1rem; font-size: clamp(.8125rem, 4.4cqw, .9375rem); }
+    .song-links { display: grid; grid-template-columns: max-content max-content; gap: .25rem 1.5rem; font-size: clamp(.8125rem, 4.4cqw, .9375rem); }
     .song-links a:last-child:nth-child(3) { grid-column: 1 / -1; justify-content: inherit; }
   }
 </style>

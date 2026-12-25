@@ -20,6 +20,7 @@
   --display: 'DIN Condensed', 'Bebas Neue', Impact, sans-serif;
   --sans: 'Helvetica Neue', Arial, sans-serif;
   --serif: Baskerville, 'Cormorant Garamond', Georgia, serif;
+  --editorial: 'Cormorant Garamond', Georgia, serif;
   --prose: 500 clamp(1.22rem, 1.6vw, 1.45rem)/1.55 var(--serif);
   --header-height: clamp(64px, 6vw, 87px);
   scroll-padding-top: calc(var(--header-height) + 1rem);
@@ -51,7 +52,7 @@ nav { display: flex; align-items: center; gap: clamp(22px, 2.8vw, 60px); }
 .mobile-menu { display: none; }
 /* Keep the softer profile palette local to the main content, including on Quant. */
 body:is([data-kind=about], [data-kind=quant]) main {
-  --gold: #ffe586;
+  --gold: #f0d37c;
   background: radial-gradient(ellipse at 78% 46%, #162c60, transparent 40%), #050b20;
 }
 .theme {
@@ -81,7 +82,7 @@ a:is(.archive-jump, .music-link, .request-kit) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  gap: .6em;
+  gap: .48em;
   font-weight: 500;
   color: var(--ivory);
 }
@@ -127,7 +128,7 @@ h2 { font-size: clamp(2.3rem, 4.3vw, 4.35rem); margin: 0; }
   color: var(--gold);
   font-variant-numeric: lining-nums tabular-nums;
 }
-.home-presence-links { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin-top: 1.5rem; }
+.home-presence-links { display: flex; flex-wrap: wrap; gap: .65rem clamp(2rem, 3.2vw, 3.25rem); margin-top: 1.85rem; }
 @media (max-width: 48rem) {
   .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
 }
@@ -177,7 +178,30 @@ body .masthead.rolled { background: #06091cf7; backdrop-filter: blur(18px); }
 body .masthead nav, .mobile-menu summary, body .wordmark { font: 600 clamp(14px, 1.08vw, 18px)/1.2 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0; }
 .masthead .wide-link { padding: .7em 0; }
 .masthead [aria-current=page] { text-decoration: none; color: var(--gold); }
-.masthead .nav-booking:not([aria-current]) { color: inherit; }
+.masthead .wide-link.nav-booking {
+  padding: .42em .95em;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  background: rgb(255 223 59 / 8%);
+  transition: background-color .18s ease, color .18s ease;
+}
+.masthead .wide-link.nav-booking:is(:hover, :focus-visible, [aria-current=page]) {
+  background: var(--gold);
+  color: var(--midnight);
+  text-decoration: none;
+}
+.masthead .mobile-menu .nav-booking {
+  margin-top: .35rem;
+  text-align: center;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  background: rgb(255 223 59 / 8%);
+}
+.masthead .mobile-menu .nav-booking:is(:hover, :focus-visible, [aria-current=page]) {
+  background: var(--gold);
+  color: var(--midnight);
+  text-decoration: none;
+}
 .masthead .mobile-menu summary { font-size: 15px; }
 .masthead .mobile-menu summary::after { content: '☰'; margin-left: .3em; }
 body h2, body .release-feature h2, body .sleeve-section h2, body .next-heading h2, body .editorial-page h2, body .live-page h2 { font: 700 clamp(44px, 5.4vw, 94px)/1 var(--display); text-transform: uppercase; letter-spacing: -.018em; }

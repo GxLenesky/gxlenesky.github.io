@@ -27,7 +27,7 @@ body .release-grid li a:is(:hover, :focus-visible) .cover-frame { transform: rot
   font: 600 clamp(2.4rem, 5.2vw, 5rem)/1.06 var(--serif);
   letter-spacing: .005em;
 }
-.release-actions { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.release-actions { display: flex; flex-wrap: wrap; gap: .35rem 2.25rem; margin-top: .5rem; }
 .sleeve-section { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 2rem; padding: 2.8rem clamp(1rem, 2.5vw, 2rem); border-top: 1px solid #e8c77b38; background: rgba(7, 13, 29, .58); backdrop-filter: blur(8px); border-radius: .35rem; margin-top: 1rem; }
 .sleeve-section h2 { font-size: clamp(1.75rem, 3.15vw, 2.8rem); }
 .sleeve-section p { margin: 0; }
