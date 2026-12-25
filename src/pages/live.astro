@@ -1,5 +1,7 @@
 ---
+import ActionMark from '../components/ActionMark.astro';
 import ScheduleClock from '../components/ScheduleClock.astro';
+import Banner from '../components/Banner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -7,23 +9,185 @@ import TourMap from '../components/TourMap.astro';
 import ShowList from '../components/ShowList.astro';
 import { snapshot, shows } from '../data/schedule';
 ---
-<BaseLayout title="Live & Tour — Mizuki Seika" description="Upcoming shows and past performances by Mizuki Seika." starryBackdrop>
+<BaseLayout title="Live & Tour — Mizuki Seika" description="Upcoming shows and past performances by Mizuki Seika.">
   <Header />
+  <Banner page="live" />
   <main id="main" class="live-page">
-    <h1>Live &amp; Tour</h1>
-    <TourMap />
-    <section>
-      <h2 id="upcoming">Upcoming shows</h2>
+    <section aria-labelledby="upcoming-title">
+      <header class="schedule-heading" id="upcoming">
+        <h2 id="upcoming-title">Upcoming shows</h2>
+        <nav class="live-tools" aria-label="Explore live performances">
+          <a href="#map" hidden={!snapshot.archive.length}><ActionMark name="map" />Performance map</a>
+          <a href="#archive"><ActionMark name="archive" />Archive</a>
+        </nav>
+      </header>
       <ShowList group="upcoming" shows={snapshot.upcoming.map(s => shows[s.id])} />
       <p data-empty="upcoming" hidden={snapshot.upcoming.length > 0} class="empty-list">No upcoming shows announced.</p>
     </section>
-    <section>
-      <h2 id="archive">Performance archive</h2>
-      <p class="archive-selection" aria-live="polite"></p>
+    <TourMap />
+    <section class="archive" aria-labelledby="archive">
+      <h2 id="archive" tabindex="-1">Performance archive</h2>
+      <div class="archive-tools" hidden>
+        <p class="archive-selection" role="status"></p>
+        <button class="clear-city" type="button" hidden>All cities</button>
+      </div>
       <ShowList group="archive" shows={snapshot.archive.map(s => shows[s.id])} />
       <p data-empty="archive" hidden={snapshot.archive.length > 0} class="empty-list">No archive entries published yet.</p>
+      <nav class="pagination" aria-label="Performance archive pages" hidden></nav>
     </section>
   </main>
   <Footer />
   <ScheduleClock />
 </BaseLayout>
+<script>
+  const list = document.querySelector<HTMLOListElement>('[data-list="archive"]')!;
+  const heading = document.querySelector<HTMLElement>('#archive')!;
+  const toolbar = document.querySelector<HTMLElement>('.archive-tools')!;
+  const status = toolbar.querySelector<HTMLElement>('.archive-selection')!;
+  const reset = toolbar.querySelector<HTMLButtonElement>('button')!;
+  const pages = document.querySelector<HTMLElement>('.pagination')!;
+  const pageSize = 10;
+  let page = 1;
+  let filter = { city: '', name: '' };
+
+  function render(target?: Element | null) {
+    // ScheduleClock can move a show here at midnight. Read the current order every time.
+    const rows = Array.from(list.querySelectorAll('li'));
+    const matches = rows.filter(row => !filter.city || row.dataset.city === filter.city);
+    const count = matches.length;
+    const total = Math.ceil(count / pageSize);
+    const targetIndex = matches.findIndex(row => row === target);
+    if (targetIndex >= 0) page = Math.floor(targetIndex / pageSize) + 1;
+    page = Math.max(1, Math.min(page, total));
+    const first = (page - 1) * pageSize;
+    const last = Math.min(first + pageSize, count);
+    const visible = new Set(matches.slice(first, last));
+    for (const row of rows) row.hidden = !visible.has(row);
+
+    toolbar.hidden = !rows.length;
+    reset.hidden = !filter.city;
+    const range = total > 1 ? `${first + 1}–${last} of ` : '';
+    status.textContent = `${filter.name || 'All cities'} · ${range}${count} ${count === 1 ? 'show' : 'shows'}`;
+    // Preserve keyboard focus on the pager when the schedule refreshes in place.
+    const state = `${page}/${total}`;
+    if (pages.dataset.state === state) return;
+    pages.dataset.state = state;
+    pages.hidden = total < 2;
+    pages.replaceChildren();
+    const numbers = document.createElement('div');
+    numbers.className = 'page-numbers';
+    if (pages.hidden) return;
+
+    function control(label: string, number: number, edge = false) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.dataset.page = String(number);
+      button.disabled = number < 1 || number > total;
+      if (edge) button.className = 'page-edge';
+      else button.setAttribute('aria-label', `Page ${number}`);
+      if (page === number) button.setAttribute('aria-current', 'page');
+      (edge ? pages : numbers).append(button);
+    }
+    control('Previous', page - 1, true);
+    pages.append(numbers);
+    const start = Math.max(2, Math.min(page - 1, total - 3));
+    const end = Math.min(start + 2, total - 1);
+    for (let i = 1; i <= total; i++) {
+      if (i === 1 || i === total || (i >= start && i <= end)) {
+        control(String(i).padStart(2, '0'), i);
+      } else if (i === start - 1 || i === end + 1) {
+        const gap = document.createElement('span');
+        gap.textContent = '…';
+        gap.setAttribute('aria-hidden', 'true');
+        numbers.append(gap);
+      }
+    }
+    control('Next', page + 1, true);
+  }
+
+  function returnToArchive() {
+    if (location.hash !== '#archive') history.replaceState(history.state, '', '#archive');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
+  }
+
+  pages.addEventListener('click', event => {
+    const button = (event.target as Element).closest('button');
+    if (!button || button.hasAttribute('aria-current')) return;
+    page = Number(button.dataset.page);
+    render();
+    returnToArchive();
+  });
+  reset.addEventListener('click', () => {
+    document.dispatchEvent(new Event('archive-reset'));
+    returnToArchive();
+  });
+  document.addEventListener('archive-filter', event => {
+    const next = (event as CustomEvent<typeof filter>).detail;
+    if (next.city !== filter.city) page = 1;
+    filter = next;
+    render();
+  });
+
+  // Direct links to old shows must reveal their page even when it was hidden.
+  function revealLinkedShow() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !list.contains(target)) return;
+    if (filter.city && target.dataset.city !== filter.city) document.dispatchEvent(new Event('archive-reset'));
+    render(target);
+    target.scrollIntoView({ block: 'start' });
+  }
+  render();
+  revealLinkedShow();
+  window.addEventListener('hashchange', revealLinkedShow);
+</script>
+<style>
+  .schedule-heading, .live-tools, .archive-tools { display: flex; align-items: center; flex-wrap: wrap; }
+  .schedule-heading { justify-content: space-between; gap: .45rem 1.25rem; margin-bottom: 1.3rem; }
+  .live-tools { gap: 0 1.6rem; font-size: .97rem; }
+  .live-tools [hidden], .archive-tools[hidden], .pagination[hidden] { display: none; }
+  #archive:focus { outline: none; }
+  .archive-tools { gap: 1rem; min-height: 44px; margin: .45rem 0 .9rem; }
+  .archive-selection { margin: 0; font-size: 1rem; font-variant-numeric: tabular-nums; color: #ccd5e6; }
+  .archive :global(button) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 0;
+  }
+  .archive .clear-city { color: var(--gold); font-size: .9rem; border-left: 1px solid #ffffff42; padding-left: 1rem; }
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: .35rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #d5ddff36;
+  }
+  .pagination :global(.page-numbers) { display: flex; align-items: center; justify-content: center; gap: .35rem; }
+  .pagination :global(.page-numbers span) { color: #a0abc1; }
+  .pagination :global(button) { min-width: 44px; font-variant-numeric: tabular-nums; text-decoration: none; }
+  .pagination :global(.page-edge:first-child) { margin-right: auto; }
+  .pagination :global(.page-edge:last-child) { margin-left: auto; }
+  .pagination :global(button:disabled) { opacity: .47; cursor: default; }
+  .archive :global(button:enabled:hover) { color: var(--gold); }
+  .pagination :global(button[aria-current]) {
+    background: var(--gold);
+    color: var(--midnight);
+    font-weight: 700;
+    transform: rotate(-4deg);
+    cursor: default;
+  }
+  .archive .pagination :global(button[aria-current]:hover) { color: var(--midnight); }
+  @media (max-width: 570px) {
+    .live-tools { font-size: .9rem; gap: 1.15rem; }
+    .schedule-heading { margin-bottom: .65rem; }
+    .pagination { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; }
+    .pagination :global(.page-numbers) { grid-column: 1 / -1; gap: .15rem; }
+    .pagination :global(.page-edge) { grid-row: 2; }
+
+  }
+</style>

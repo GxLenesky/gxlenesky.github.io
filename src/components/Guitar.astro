@@ -1,0 +1,47 @@
+---
+import guitar from '../assets/stage/guitar.webp';
+import Starlight from './Starlight.astro';
+---
+<div class="guitar">
+  <div class="disc">
+    <svg viewBox="0 0 720 720" aria-hidden="true" fill="#ffcd50">
+      <path d="M422 8A355 355 0 1 0 692 482A319 319 0 0 1 422 8Z"/>
+    </svg>
+    <img src={guitar.src} width={guitar.width} height={guitar.height} alt="Mizuki Seika playing acoustic guitar on stage." fetchpriority="high" />
+    <svg class="strings" viewBox="0 0 1050 320" aria-hidden="true" fill="none" stroke="#ffda69">
+      {Array.from({length:6},(_,i)=><path d="M-7 287 Q214 305 509 235 T1050 15" transform={`translate(0 ${-8*i})`} stroke-opacity={i===0?1:.7} stroke-width={i===0?2:1} />)}
+    </svg>
+    <Starlight shape="flare" />
+  </div>
+</div>
+<style>
+  .guitar {
+    grid-area: image;
+    align-self: center;
+    position: relative;
+    aspect-ratio: 760/817;
+    overflow: hidden;
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+  .disc {
+    position: absolute;
+    top: 16%;
+    left: 7.5%;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url('../assets/covers/the-starry-night.webp') center/cover;
+    outline: 1px solid #ffde8499;
+    outline-offset: 1.5vw;
+  }
+  .disc>* { position: absolute; top: -3%; left: -4%; width: 106%; }
+  .disc img { left: 7%; width: 97%; height: auto; }
+  .disc .strings { width: 150%; left: -14%; top: 44%; }
+  .disc :global(.flare) { top: 22%; left: -4%; width: 6%; }
+  @media (max-width: 960px) {
+    .guitar { align-self: start; margin-top: var(--header-height); }
+  }
+  @media (max-width: 719px) {
+    .guitar { width: 100%; margin: 1rem auto 0; }
+  }
+</style>

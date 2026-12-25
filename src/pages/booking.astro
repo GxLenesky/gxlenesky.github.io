@@ -1,4 +1,5 @@
 ---
+import ActionMark from '../components/ActionMark.astro';
 import ScheduleClock from '../components/ScheduleClock.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -6,35 +7,33 @@ import Footer from '../components/Footer.astro';
 import { artist } from '../data/site';
 import { appearances } from '../data/appearances';
 import { snapshot } from '../data/schedule';
-import stageHeroCut from '../assets/stage/stage-3-cut.webp';
+import Guitar from '../components/Guitar.astro';
 import fullBodyCut from '../assets/stage/portrait-2-cut.webp';
 import '../styles/pages.css';
 
 const instagram = artist.links.follow.find(l => l.label === 'Instagram')!;
 const weibo = artist.links.follow.find(l => l.label === 'Weibo')!;
 ---
-<BaseLayout title="Press & Booking — Mizuki Seika" description="Booking inquiries, artist biography, live videos, and press information for Mizuki Seika." starryBackdrop>
+<BaseLayout title="Press & Booking — Mizuki Seika" description="Booking inquiries, artist biography, live videos, and press information for Mizuki Seika.">
   <Header />
   <main id="main" class="editorial-page">
     <section class="editorial-hero booking-hero" aria-labelledby="booking-title">
       <div class="editorial-title">
         <p class="theme">Mizuki Seika</p>
-        <h1 id="booking-title">Press &amp; Booking</h1>
+        <h1 id="booking-title">Press &amp;<br /><span>Booking</span></h1>
       </div>
-      <div class="cutout-wrap">
-        <img class="cutout-img" src={stageHeroCut.src} width={stageHeroCut.width} height={stageHeroCut.height} alt="Mizuki Seika singing on stage in a flowing white dress." fetchpriority="high" />
-      </div>
+      <Guitar />
       <div class="editorial-copy">
         <p class="editorial-lead">Available for live performances, showcases, festivals, guest appearances, and music collaborations. Based in New York City and performing worldwide.</p>
         <div class="action-row" id="direct-contact">
-          <a class="btn-gold" href={`mailto:${artist.bookingEmail}`} aria-label={`Email ${artist.bookingEmail}`}>{artist.bookingEmail} <span aria-hidden="true">↗</span></a>
+          <a class="btn-gold" href={`mailto:${artist.bookingEmail}`} aria-label={`Email ${artist.bookingEmail}`}>{artist.bookingEmail}</a>
           <button class="btn-outline" type="button" data-copy-email={artist.bookingEmail}>Copy email</button>
         </div>
         <span class="copy-status" role="status"></span>
         <div class="dm-links">
           <span>Preferred DMs</span>
-          <a href={instagram.url}>Instagram <span aria-hidden="true">↗</span></a>
-          <a href={weibo.url}>Weibo <span aria-hidden="true">↗</span></a>
+          <a href={instagram.url}>Instagram</a>
+          <a href={weibo.url}>Weibo</a>
         </div>
         <p class="contact-note">Messages are also welcome on my <a href="#follow">other social channels</a>.</p>
       </div>
@@ -53,8 +52,8 @@ const weibo = artist.links.follow.find(l => l.label === 'Weibo')!;
       <div class="section-head">
         <h2 id="live-videos">Selected Live Performances</h2>
         <div class="head-links">
-          <a href="/music/">All {artist.stats.recordings} releases →</a>
-          <a href="/live/">Live schedule →</a>
+          <a href="/music/"><ActionMark name="record" />All {artist.stats.recordings} releases</a>
+          <a href="/live/"><ActionMark name="calendar" />Live schedule</a>
         </div>
       </div>
       <ul class="reel-grid">
@@ -62,21 +61,18 @@ const weibo = artist.links.follow.find(l => l.label === 'Weibo')!;
           <a href="https://www.youtube.com/watch?v=m186TRFMsD4">
             <span class="reel-play" aria-hidden="true">▶</span>
             <span class="reel-copy"><span class="reel-title">The Starry Night</span><span class="reel-meta">Live Performance · YouTube</span></span>
-            <span class="reel-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
         <li>
           <a href="https://www.youtube.com/watch?v=acd9XuNVkHA">
             <span class="reel-play" aria-hidden="true">▶</span>
             <span class="reel-copy"><span class="reel-title">The Dark Side of the Moon</span><span class="reel-meta">Live Performance · YouTube</span></span>
-            <span class="reel-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
         <li>
           <a href="https://www.youtube.com/watch?v=54cEw1DyCVg">
             <span class="reel-play" aria-hidden="true">▶</span>
             <span class="reel-copy"><span class="reel-title">On the Origin of Species</span><span class="reel-meta">Live Performance · YouTube</span></span>
-            <span class="reel-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
       </ul>
@@ -101,7 +97,7 @@ const weibo = artist.links.follow.find(l => l.label === 'Weibo')!;
           <div><dt>Performance Languages</dt><dd>English, Chinese, and Japanese</dd></div>
           <div><dt>Set Duration</dt><dd>15–40 minutes</dd></div>
         </dl>
-        <a class="request-kit" href={`mailto:${artist.bookingEmail}?subject=Live%20performance%20inquiry`}>Discuss a performance ↗</a>
+        <a class="request-kit" href={`mailto:${artist.bookingEmail}?subject=Live%20performance%20inquiry`}><ActionMark name="mail" />Discuss a performance</a>
       </section>
     </div>
 
@@ -117,7 +113,7 @@ const weibo = artist.links.follow.find(l => l.label === 'Weibo')!;
         <section aria-labelledby="press-assets">
           <h2 id="press-assets">Press Kit &amp; Technical Materials</h2>
           <p class="press-bio">For the electronic press kit (EPK), high-resolution photos, official logos, or technical requirements, please contact us by email. Please include your event date, city, venue, and preferred format.</p>
-          <a class="request-kit" href={`mailto:${artist.bookingEmail}?subject=Press%20kit%20request`}>Request the EPK by email <span aria-hidden="true">↗</span></a>
+          <a class="request-kit" href={`mailto:${artist.bookingEmail}?subject=Press%20kit%20request`}><ActionMark name="mail" />Request the EPK by email</a>
         </section>
       </div>
     </div>

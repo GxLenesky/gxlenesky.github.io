@@ -1,21 +1,23 @@
 .quant-page {
-  --line: #a4b8cf40;
-  --muted: #c5cfdf;
-  --accent: #a6c5ec;
+  --line: #e8c77b45;
+  --muted: #d2d9e8;
+  --accent: var(--gold);
   --split: minmax(0, 1fr) minmax(0, 2.25fr);
-  width: min(100% - 2 * var(--edge), 70rem);
-  margin: auto;
+  padding-inline: max(var(--edge), (100% - 70rem) / 2);
 }
 .quant-page p { margin: 0; color: var(--muted); line-height: 1.68; text-wrap: pretty; }
-.quant-page p:not(.quant-meta, .quant-program, .quant-college, .quant-kicker) {
-  font: var(--prose);
-  font-size: clamp(1.2rem, 1.5vw, 1.35rem);
+.quant-page p:not(.quant-meta, .quant-program, .quant-college) {
+  font: 400 clamp(1rem, 1.26vw, 1.1875rem)/1.65 var(--sans);
 }
 .quant-page h2, .quant-page h3 { text-wrap: balance; }
-.quant-page h2 { font-size: clamp(1.75rem, 2.55vw, 2.3rem); }
+.quant-page h2 {
+  color: var(--gold);
+  font: 500 clamp(2rem, 3vw, 3.25rem)/1.08 var(--serif);
+  text-transform: none;
+  letter-spacing: -.025em;
+}
 .quant-page h3 { margin: 0; font: 600 clamp(1.55rem, 2.25vw, 2rem)/1.16 var(--serif); }
 .quant-page a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; }
-.quant-page a span[aria-hidden] { color: var(--gold); }
 .quant-text-link { margin-top: .4rem; color: var(--gold); font-size: .94rem; }
 .quant-intro {
   display: grid;
@@ -23,28 +25,23 @@
   grid-template-areas: 'heading photo' 'summary photo';
   column-gap: clamp(2rem, 5vw, 5rem);
   padding-block: clamp(2.4rem, 5vw, 4.4rem);
-  background: radial-gradient(ellipse 19% 48% at 81% 52%, #243951, transparent);
+  background: radial-gradient(ellipse 19% 47% at 81% 52%, #1b3465, transparent);
 }
 .quant-heading { grid-area: heading; align-self: end; }
-.quant-page .quant-kicker {
-  color: var(--gold);
-  font-size: .78rem;
-  font-weight: 550;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.quant-kicker span::before { content: '·'; margin-inline: .5rem; }
 .quant-page h1 {
-  margin: .8rem 0 0;
-  font-size: clamp(2.35rem, 4.6vw, 4.1rem);
+  margin: 0;
+  color: var(--gold);
+  font: 500 clamp(2.65rem, 5.1vw, 5rem)/1.04 var(--serif);
+  letter-spacing: -.025em;
 }
 .quant-summary { grid-area: summary; max-width: 62ch; padding-top: 1.4rem; }
 .quant-summary p + p, .quant-quote ~ p + p { margin-top: .9rem; }
 .quant-links { display: flex; flex-wrap: wrap; gap: .15rem 1.65rem; margin-top: 1rem; }
-.quant-links a { font-size: .97rem; font-weight: 550; }
+.quant-links a { font-size: .97rem; font-weight: 550; color: var(--ivory); text-decoration-color: var(--gold); }
+.quant-page a:hover { color: var(--gold); }
 .quant-portrait {
   grid-area: photo;
-  align-self: center;
+  align-self: end;
   justify-self: center;
   width: min(100%, 19.5rem);
 }
@@ -52,7 +49,7 @@
   display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(black 82%, transparent);
+  mask-image: linear-gradient(black 85%, transparent);
 }
 .quant-spread, .quant-projects { border-top: 1px solid var(--line); padding-block: clamp(2.4rem, 4.5vw, 3.8rem); }
 .quant-spread, .quant-tool { display: grid; grid-template-columns: var(--split); gap: 2rem; }
@@ -71,7 +68,7 @@
   font-variant-numeric: tabular-nums;
 }
 .quant-meta span { display: block; color: var(--muted); }
-.quant-schools .quant-college { margin-top: .25rem; color: var(--ivory); font: italic 500 1.2rem/1.4 var(--serif); }
+.quant-schools .quant-college { margin-top: .25rem; color: var(--ivory); font: 500 1rem/1.45 var(--sans); }
 .quant-program, .quant-schools a { grid-column: 1 / -1; }
 .quant-schools a { justify-self: start; margin-top: 0; }
 .quant-feature {
@@ -82,7 +79,7 @@
   margin-top: 1.7rem;
   padding: clamp(1.35rem, 3.6vw, 3.2rem);
   border-top: 2px solid var(--gold);
-  background: linear-gradient(115deg, #182a42, #0e192e);
+  background: linear-gradient(115deg, #122248, #0b1431);
 }
 .quant-feature h3 { font-size: clamp(2rem, 3.5vw, 3.15rem); line-height: 1.1; }
 .quant-feature p { margin-top: 1.1rem; }
@@ -102,7 +99,7 @@
 .quant-quote {
   margin: 0 0 1.2rem;
   color: var(--gold);
-  font: italic 500 clamp(1.5rem, 2.3vw, 2rem)/1.35 var(--serif);
+  font: 500 clamp(1.5rem, 2.3vw, 2rem)/1.35 var(--serif);
   text-wrap: balance;
 }
 .quant-quote ~ p strong { color: var(--ivory); font-weight: 600; }
@@ -120,11 +117,8 @@
     background: none;
   }
   .quant-heading { align-self: center; }
-  .quant-page h1 { font-size: clamp(1.7rem, 8.4vw, 4rem); }
-  .quant-page .quant-kicker { font-size: .7rem; letter-spacing: .09em; }
-  .quant-kicker span { display: block; }
-  .quant-kicker span::before { content: none; }
-  .quant-portrait { max-width: 11rem; background: radial-gradient(ellipse, #243951, transparent 72%); }
+  .quant-page h1 { font-size: clamp(1.9rem, 9.4vw, 4rem); }
+  .quant-portrait { max-width: 11rem; background: radial-gradient(ellipse, #1b3465, transparent 72%); }
   .quant-summary { padding-top: 1rem; max-width: none; }
   .quant-schools li { grid-template-columns: 1fr; }
   .quant-schools .quant-meta { text-align: left; padding-top: 0; }

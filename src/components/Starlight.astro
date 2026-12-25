@@ -1,0 +1,32 @@
+---
+interface Props { shape: 'sketch' | 'orbit' | 'tail' | 'flare' }
+const { shape } = Astro.props;
+---
+{shape === 'sketch' &&
+  <svg aria-hidden="true" class="sketch" viewBox="0 0 250 220" fill="none" stroke="currentColor" stroke-linecap="round">
+    <path stroke-width="4" d="M154 4 Q117 56 37 194 Q140 115 237 48 Q208 45 6 98 L203 167 Q195 147 148 10 M153 7 L201 167 L8 95 L237 49 L36 197 L150 5"/>
+    <path stroke-width="1.5" d="M27 213 L153 4 L209 184 L9 92 L246 45 L24 210"/>
+  </svg>}
+{shape === 'tail' &&
+  <svg aria-hidden="true" class="tail" viewBox="0 0 700 230" fill="none" stroke="currentColor" stroke-linecap="round">
+    <path stroke-width="3.3" d="M3 184 C170 105 430 105 550 126 S236 242 180 196 Q130 146 682 31"/>
+    <path stroke-width="1.4" d="M40 190 Q155 134 385 123"/>
+    <path stroke-width="2.4" d="M680 31 L659 54 L666 17 L686 47 L649 37 L690 14 L680 31"/>
+  </svg>}
+{shape === 'orbit' &&
+  <svg aria-hidden="true" class="orbit" viewBox="0 0 1100 350" fill="none" stroke="#ffde88">
+    <path stroke-opacity=".65" stroke-width="1.4" d="M-90 260 C120 462 1266 96 987 44 S-106 132 82 310"/>
+    <path stroke-opacity=".33" d="M-11 320 Q362 393 1123 19"/>
+    <path fill="#fff5cb" d="M860 109q1 23 21 24-20 1-21 24-1-23-21-24 20-1 21-24"/>
+  </svg>}
+{shape === 'flare' &&
+  <svg aria-hidden="true" class="flare" viewBox="0 0 100 100" fill="#fffadd">
+    <path d="M50 0 Q54 46 94 50 Q54 54 50 100 Q46 54 6 50 Q46 46 50 0"/>
+  </svg>}
+<style>
+  svg { position: absolute; pointer-events: none; overflow: visible; }
+  .sketch { z-index: 1; right: -5%; top: -9%; width: 29%; color: var(--gold); filter: drop-shadow(1px 2px #2227); }
+  .tail { color: var(--gold); }
+  .orbit { width: 110%; top: 38%; left: -5%; transform: rotate(-7deg); }
+  .flare { filter: drop-shadow(0 0 10px #ffe494); }
+</style>

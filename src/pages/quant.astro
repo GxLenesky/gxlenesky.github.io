@@ -31,9 +31,9 @@ const linkedIn = artist.links.professional.find(link => link.label === 'LinkedIn
         <p>I am a quantitative research trader pursuing a Master of Science in Computational Finance at Carnegie Mellon University. My research focuses on systematic trading and the economics of digital assets.</p>
         <p>In my last full-time role, I independently managed a live derivatives book and developed, backtested and deployed systematic trading strategies in Python. My earlier work in quantitative research covered equity portfolio optimization, market microstructure and crypto asset strategies.</p>
         <div class="quant-links">
-          <a href={`mailto:${professionalEmail}`}>Email <span aria-hidden="true">↗</span></a>
+          <a href={`mailto:${professionalEmail}`}>Email</a>
           {artist.links.professional.map(link => (
-            <a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>
+            <a href={link.url}>{link.label}</a>
           ))}
         </div>
       </div>
@@ -51,7 +51,7 @@ const linkedIn = artist.links.professional.find(link => link.label === 'LinkedIn
             <p class="quant-meta">{school.dates}<span>{school.location}</span></p>
             <p class="quant-program">{school.program}</p>
             {school.profile && (
-              <a class="quant-text-link" href={school.profile}>MSCF student profile <span aria-hidden="true">↗</span></a>
+              <a class="quant-text-link" href={school.profile}>MSCF student profile</a>
             )}
           </li>
         ))}
@@ -65,12 +65,12 @@ const linkedIn = artist.links.professional.find(link => link.label === 'LinkedIn
           <h3>Quantitative Finance Master Guides</h3>
           <p>I wrote the Master Guides to reconstruct the theoretical foundations of quantitative finance from first principles. Each volume begins with a fundamental question and introduces each concept when the next step in the argument requires it.</p>
           <p>Across probability, statistical learning, asset pricing and portfolio theory, I trace how assumptions lead to results, how those results fit together and where they apply in practice.</p>
-          <a class="quant-text-link" href={guides.url}>Full collection on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="quant-text-link" href={guides.url}>Full collection on GitHub</a>
         </div>
         <div class="quant-readings">
           {guides.readings.map(guide => (
             <a href={`${guides.url}/blob/main/guides/${guide.file}`}>
-              <strong>{guide.title} <small>PDF <span aria-hidden="true">↗</span></small></strong>
+              <strong>{guide.title} <small>PDF</small></strong>
               <span>{guide.detail}</span>
             </a>
           ))}
@@ -80,7 +80,7 @@ const linkedIn = artist.links.professional.find(link => link.label === 'LinkedIn
         <h3>Smart Contract Tools</h3>
         <div>
           <p>I developed this Python toolkit to work with smart contracts on Ethereum-compatible networks. It uses Web3.py to submit transactions, deploy Solidity contracts and interact with verified contracts through interfaces retrieved from Etherscan.</p>
-          <a class="quant-text-link" href={toolsUrl}>Source code on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="quant-text-link" href={toolsUrl}>Source code on GitHub</a>
         </div>
       </article>
     </section>
@@ -117,7 +117,7 @@ const linkedIn = artist.links.professional.find(link => link.label === 'LinkedIn
         <p>As an independent singer-songwriter and producer, I have built a global following of <strong>{artist.stats.followers}</strong>. I have written and produced {artist.stats.recordings} original songs and performed <strong><span data-show-count>{snapshot.archive.length}</span> live shows</strong> across <strong><span data-city-count>{snapshot.cities.size}</span> cities</strong>.</p>
         <p>In songwriting, I look for the musical phrase that can convey an experience to an audience. In quantitative research, I look for the simplest model that preserves the economic forces behind an observation. Both disciplines demand judgment about which details matter and what can be left out.</p>
         <div class="quant-links">
-          <a href="/music/">Discography <span aria-hidden="true">→</span></a>
+          <a href="/music/">Discography</a>
         </div>
       </div>
     </section>
@@ -128,7 +128,7 @@ const linkedIn = artist.links.professional.find(link => link.label === 'LinkedIn
         <p>I am seeking quantitative trading and research roles that combine original research with responsibility for execution and risk. To discuss opportunities or research collaborations, please contact me by email or direct message on LinkedIn.</p>
         <div class="quant-links">
           <a href={`mailto:${professionalEmail}`}>{professionalEmail}</a>
-          {linkedIn && <a href={linkedIn.url}>Message me on LinkedIn <span aria-hidden="true">↗</span></a>}
+          {linkedIn && <a href={linkedIn.url}>Message me on LinkedIn</a>}
         </div>
       </div>
     </section>

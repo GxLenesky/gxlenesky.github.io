@@ -1,8 +1,7 @@
 @font-face {
-  font-family: 'Cormorant SC';
-  src: url('/fonts/cormorant-sc-600.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 600;
+  font-family: 'Bebas Neue';
+  src: url('/fonts/bebas-neue.woff2') format('woff2');
+  font-weight: 600 700;
   font-display: swap;
 }
 @font-face {
@@ -14,21 +13,22 @@
 }
 :root {
   color-scheme: dark;
-  --midnight: #070d1d;
-  --ivory: #fff4da;
-  --gold: #e8c77b;
-  --edge: clamp(1.25rem, 6vw, 7rem);
-  --display: 'Cormorant SC', Georgia, serif;
-  --serif: 'Cormorant Garamond', Georgia, serif;
+  --midnight: #050919;
+  --ivory: #fff8e8;
+  --gold: #ffdf3b;
+  --edge: clamp(20px, 5.3vw, 95px);
+  --display: 'DIN Condensed', 'Bebas Neue', Impact, sans-serif;
+  --sans: 'Helvetica Neue', Arial, sans-serif;
+  --serif: Baskerville, 'Cormorant Garamond', Georgia, serif;
   --prose: 500 clamp(1.22rem, 1.6vw, 1.45rem)/1.55 var(--serif);
-  --header-height: 4.75rem;
+  --header-height: clamp(64px, 6vw, 87px);
   scroll-padding-top: calc(var(--header-height) + 1rem);
-  font-family: system-ui, sans-serif;
+  font-family: var(--sans);
   color: var(--ivory);
   background: var(--midnight);
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 a:hover, summary:hover { text-decoration: underline; text-underline-offset: .28em; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
@@ -38,43 +38,30 @@ a:hover, summary:hover { text-decoration: underline; text-underline-offset: .28e
   position: sticky;
   top: 0;
   z-index: 10;
-  min-height: var(--header-height);
-  border-bottom: 1px solid #e8c77b45;
-  background: rgb(7 13 29 / 90%);
-  backdrop-filter: blur(16px);
+  height: var(--header-height);
+  color: var(--ivory);
+  background: #05091a;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--edge);
+  padding: 0 3vw;
 }
-.wordmark {
-  font: 600 clamp(1.45rem, 2.1vw, 1.8rem)/1.2 var(--display);
-  letter-spacing: .095em;
-  white-space: nowrap;
-}
-nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2.5rem); }
-.masthead nav, .mobile-menu summary { font: 600 1.14rem/1.3 var(--display); letter-spacing: .055em; }
-.nav-booking { color: var(--gold); }
+.wordmark { white-space: nowrap; }
+nav { display: flex; align-items: center; gap: clamp(22px, 2.8vw, 60px); }
 .mobile-menu { display: none; }
-.hero {
-  --portrait-height: 118%;
-  --portrait-right: 0%;
-  --logo-width: 34rem;
-  position: relative;
-  display: grid;
-  align-items: center;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: clamp(34rem, 76svh, 56rem);
+/* Keep the softer profile palette local to the main content, including on Quant. */
+body:is([data-kind=about], [data-kind=quant]) main {
+  --gold: #ffe586;
+  background: radial-gradient(ellipse at 78% 46%, #162c60, transparent 40%), #050b20;
 }
-.sky, .shade, .portrait { position: absolute; pointer-events: none; }
-.sky { z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: saturate(.87) brightness(.78); }
-.shade { z-index: -2; inset: 0; background: linear-gradient(90deg, #070d1df5, #070d1dec 22%, #070d1d8a 51%, transparent 78%), linear-gradient(0deg, #070d1db8, transparent 26%); }
-.portrait { z-index: -1; height: var(--portrait-height); width: auto; right: var(--portrait-right); bottom: -16%; }
-.hero-copy { margin: 3rem var(--edge); width: min(48vw, 38rem); }
-.theme { font-size: .78rem; letter-spacing: .15em; text-transform: uppercase; }
-.theme { display: flex; align-items: center; gap: .9rem; color: var(--gold); }
-.theme::before { content: ''; width: 2.5rem; height: 1px; background: currentColor; }
+.theme {
+  margin: 0 0 1rem;
+  color: var(--gold);
+  font: 600 clamp(.75rem, 1vw, .94rem)/1.4 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+main em { font-style: normal; font-weight: 600; }
 h1, h2 {
   font-family: var(--display);
   font-weight: 600;
@@ -83,35 +70,46 @@ h1, h2 {
   text-wrap: balance;
 }
 h1 { margin: 1.5rem 0 1.25rem; }
-h1 img { display: block; width: min(100%, var(--logo-width)); height: auto; }
-.roles { max-width: 38rem; font: 500 clamp(1.2rem, 1.65vw, 1.45rem)/1.4 var(--serif); }
-.roles > span { white-space: nowrap; }
-@media (max-width: 68rem) {
-  .roles > span:last-child { display: block; }
-  .roles > span:last-child .role-divider { display: none; }
-}
 .actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.7rem; }
 .actions a, summary { display: inline-flex; align-items: center; min-height: 2.8rem; gap: .6rem; font-size: .92rem; }
-.primary { padding: .68rem 1.1rem; background: var(--gold); color: var(--midnight); font-weight: 600; }
-/* The art fades into the biography, including the lower edge of the portrait. */
-.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--midnight)); pointer-events: none; z-index: -1; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .listen summary { justify-content: space-between; min-width: 7.8rem; }
-.chevron { width: .48rem; height: .48rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.12rem) rotate(45deg); }
-.listen[open] .chevron { transform: translateY(.12rem) rotate(225deg); }
+/* Action groups use the same icon scale, with a separate treatment for editorial text links. */
+:is(.home-presence-links, .next-heading, .song-links, .release-actions, .head-links, .live-tools) a,
+a:is(.archive-jump, .music-link, .request-kit) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .6em;
+  font-weight: 500;
+  color: var(--ivory);
+}
+a .action-mark { color: var(--gold); }
+:is(.home-presence-links, .next-heading, .song-links, .release-actions, .head-links, .live-tools) a:hover,
+a:is(.archive-jump, .music-link, .request-kit):hover {
+  color: var(--gold);
+  text-decoration: none;
+}
+:is(.dm-links a, .quant-links a, .quant-text-link) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+  text-underline-offset: .32em;
+}
+main a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .listen ul, footer ul { list-style: none; padding: 0; margin: 0; }
 .listen ul { margin-top: .35rem; padding: .2rem .85rem; background: var(--midnight); border: 1px solid #e8c77b55; }
 .listen li a { width: 100%; justify-content: space-between; }
 .actions .research-link { font-size: .83rem; color: #e1dbd1; }
 h2 { font-size: clamp(2.3rem, 4.3vw, 4.35rem); margin: 0; }
 .artist-section {
-  padding: clamp(3.2rem, 7vw, 8rem) var(--edge);
+  padding: 6vw var(--edge) 4vw;
   display: grid;
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.55fr);
-  grid-template-areas: "title bio" "debut bio" "live live";
-  grid-template-rows: auto 1fr auto;
-  gap: 1.5rem clamp(2rem, 7vw, 8rem);
+  grid-template-areas: "title art" "bio art" "debut art" "live live";
+  grid-template-columns: 1.04fr 1fr;
+  align-items: center;
+  gap: 1.6vw 7vw;
+  background: linear-gradient(110deg, #101938, #070b21);
 }
 .artist-section h2 { grid-area: title; }
 .debut { max-width: 24rem; grid-area: debut; margin: 0; align-self: start; color: #c5bfb4; font-size: .85rem; }
@@ -130,11 +128,10 @@ h2 { font-size: clamp(2.3rem, 4.3vw, 4.35rem); margin: 0; }
   font-variant-numeric: lining-nums tabular-nums;
 }
 .home-presence-links { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin-top: 1.5rem; }
-.home-presence-links .archive-link { margin-left: 0; }
 @media (max-width: 48rem) {
   .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
 }
-footer { padding: 2.8rem var(--edge) 3.5rem; display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 2rem; background: #0b1429; }
+footer { padding: 2.8rem var(--edge) 3.5rem; display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 2.4vw; background: var(--gold); color: #06091d; }
 footer h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
 footer h3 { color: var(--gold); font: 600 1.08rem/1.3 var(--display); letter-spacing: .085em; margin: 0 0 .75rem; }
 footer a { display: inline-flex; align-items: center; min-height: 2.25rem; font-size: .95rem; }
@@ -142,7 +139,7 @@ footer a { display: inline-flex; align-items: center; min-height: 2.25rem; font-
   .wide-link { display: none; }
   .mobile-menu { display: block; }
   summary { cursor: pointer; padding: .5rem; }
-  .mobile-menu summary::after { content: '▾'; }
+
   .mobile-menu div {
     position: absolute;
     top: 100%;
@@ -159,72 +156,76 @@ footer a { display: inline-flex; align-items: center; min-height: 2.25rem; font-
   .mobile-menu div > * { padding: .75rem; }
 }
 @media (max-width: 40rem) {
-  :root { --header-height: 3.5rem; }
-  .hero { --portrait-height: clamp(21rem, 100vw, 31rem); --logo-width: 17rem; padding-top: calc(var(--portrait-height) - 4.8rem); }
-  .sky { height: var(--portrait-height); object-position: 40% 22%; }
-  .portrait { top: -2.2rem; bottom: auto; }
-  .shade { z-index: 0; background: linear-gradient(to bottom, transparent calc(var(--portrait-height) - 9rem), var(--midnight) calc(var(--portrait-height) - 2.4rem)); }
-  .hero-copy { z-index: 1; width: auto; margin: 0 var(--edge) 2rem; }
-  .theme { margin: 0; text-shadow: 0 1px 4px var(--midnight); }
   h1 { margin: 1rem 0; }
-  .roles { margin: 0; font-size: clamp(1.03rem, 4.65vw, 1.2rem); }
+
   .actions { margin-top: 1rem; }
 }
 
-@media (max-width: 40rem) {
-  .artist-section { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "title" "bio" "debut" "live"; }
 
-  .live-stats { margin-top: .5rem; }
-  footer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-}
-
-.archive-link { display: inline-block; margin-left: 1rem; font: .95rem/2 system-ui, sans-serif; color: var(--gold); }
-nav [aria-current="page"] { color: var(--gold); text-decoration: underline; text-underline-offset: .35em; }
 .next-shows { padding: clamp(2.6rem, 5vw, 5rem) var(--edge); }
 .next-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1.5rem; margin-bottom: 1.5rem; }
 .next-heading h2 { font-size: clamp(2.05rem, 3.6vw, 3.5rem); }
-.next-heading a { color: var(--gold); padding-block: .75rem; }
-.next-shows .show-list li { align-items: baseline; column-gap: clamp(1rem, 3.5vw, 4rem); }
-.next-shows .show-date { font: 600 1.28rem/1.3 var(--serif); }
-.next-shows .show-list p { color: #d4d9e2; }
-.next-shows .show-links a { font-size: .86rem; text-underline-offset: .23em; }
-.live-page { max-width: 92rem; padding: clamp(3rem, 6vw, 6rem) var(--edge); margin: auto; }
-.live-page h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 6.5rem); }
-.live-page section { margin-top: clamp(2.6rem, 5vw, 5rem); }
-.live-page h2 { font-size: clamp(1.85rem, 3vw, 2.8rem); margin-bottom: 1.1rem; }
-.empty-list, .show-list small { color: #c7c6c6; }
-.show-list { list-style: none; margin: 0; padding: 0; }
-.show-list li { display: grid; grid-template-columns: 8rem 1.5fr 1fr; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid #e8c77b45; overflow-wrap: anywhere; }
-.show-list h3, .show-list p { margin: 0; }
-.show-list h3 { font: 600 1.48rem/1.2 var(--serif); }
-.show-date { font-variant-numeric: tabular-nums; color: var(--gold); }
-.show-list small { display: block; margin-top: .3rem; }
-.show-links a { display: inline-block; margin: .6rem 1rem 0 0; color: var(--gold); text-decoration: underline; }
-@media (min-width: 52rem) {
-  footer { grid-template-columns: 1.2fr repeat(4, 1fr); }
-}
-@media (max-width: 40rem) {
-  .archive-link { display: block; margin: .6rem 0 0; }
-  .show-list li { grid-template-columns: 1fr; gap: .55rem; }
-}
-.show-list li[hidden], .archive-selection:empty { display: none; }
-.archive-selection { color: var(--gold); }
-.show-list li:target { background: #142136; }
-
+.live-page { max-width: 92rem; padding: 0 var(--edge) clamp(3rem, 6vw, 6rem); margin: auto; }
+.empty-list { color: #c7c6c6; }
 .tour-atlas[hidden], .atlas-map [data-empty-city], .show-links a[hidden] { display: none; }
 
-/* Atmospheric Starry Night backdrop for secondary artist pages (Music, Live) */
-.starry-page { position: relative; isolation: isolate; min-height: 100svh; background: var(--midnight); }
-.starry-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--midnight); }
-.starry-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; transform: scale(1.05); filter: blur(3.5px) saturate(.92) brightness(.68); }
-.starry-backdrop::after {
+/* Navigation and display type */
+body:is([data-kind=home], [data-kind=music], [data-kind=live], [data-kind=gallery], [data-kind=booking]) .masthead { margin-bottom: calc(-1 * var(--header-height)); background: linear-gradient(#0508198c, transparent); backdrop-filter: none; }
+.masthead::after { content: ''; position: absolute; inset: auto 3vw 0; height: 1px; background: #ffffff45; }
+body .masthead.rolled { background: #06091cf7; backdrop-filter: blur(18px); }
+.masthead .wordmark img { display: block; height: calc(var(--header-height) * .71); width: auto; }
+body .masthead nav, .mobile-menu summary, body .wordmark { font: 600 clamp(14px, 1.08vw, 18px)/1.2 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0; }
+.masthead .wide-link { padding: .7em 0; }
+.masthead [aria-current=page] { text-decoration: none; color: var(--gold); }
+.masthead .nav-booking:not([aria-current]) { color: inherit; }
+.masthead .mobile-menu summary { font-size: 15px; }
+.masthead .mobile-menu summary::after { content: '☰'; margin-left: .3em; }
+body h2, body .release-feature h2, body .sleeve-section h2, body .next-heading h2, body .editorial-page h2, body .live-page h2 { font: 700 clamp(44px, 5.4vw, 94px)/1 var(--display); text-transform: uppercase; letter-spacing: -.018em; }
+body h2, body .editorial-page h2 { color: var(--gold); }
+body .artist-section h2 { align-self: end; }
+.artist-bio { font-size: clamp(21px, 1.9vw, 31px); line-height: 1.35; }
+.artist-section .debut { max-width: 100%; }
+.homephoto { position: relative; isolation: isolate; grid-area: art; }
+.homephoto:before {
   content: '';
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 78% 18%, rgba(232, 199, 123, .08), transparent 48%),
-    linear-gradient(180deg, rgba(7, 13, 29, .36) 0%, rgba(7, 13, 29, .46) 52%, rgba(7, 13, 29, .62) 100%);
+  inset: 9% 3% auto;
+  aspect-ratio: 1;
+  background: url('../assets/covers/the-starry-night.webp') center/cover;
+  border-radius: 50%;
+  z-index: -1;
+  outline: 1px solid #ffea8899;
+  outline-offset: 12px;
 }
-.starry-page footer { background: rgba(11, 20, 41, .84); backdrop-filter: blur(10px); border-top: 1px solid #e8c77b30; }
-.starry-page .show-list li { padding-inline: .85rem; background: rgba(7, 13, 29, .54); backdrop-filter: blur(6px); border-top-color: #e8c77b38; }
-.starry-page .tour-atlas { border-block-color: #e8c77b40; background: rgba(7, 13, 29, .56); backdrop-filter: blur(8px); padding: 1.75rem clamp(1rem, 2.5vw, 1.75rem); border-radius: .65rem; }
+.homephoto img { display: block; width: 94%; height: auto; margin: auto; mask-image: linear-gradient(#000 86%, transparent); }
+body .home-presence { margin-top: 1em; }
+.home-presence .home-stats dd, body .booking-stats dd { font: 700 clamp(43px, 5vw, 87px)/1 var(--display); }
+body footer h2 { font-size: clamp(43px, 5.9vw, 105px); color: inherit; }
+body footer h3 { font: 600 17px/1.3 'Helvetica Neue', sans-serif; text-transform: uppercase; color: inherit; letter-spacing: .015em; }
+footer a { font-weight: 500; color: inherit; }
+body footer :focus-visible { outline-color: #08091a; }
+#main { min-width: 0; }
+.live-page section { margin-block: clamp(2.5rem, 4vw, 5rem); }
+body .live-page h2 { margin: 0; }
+body .live-page .tour-atlas { border: 0; border-radius: 0; background: #0c1630; padding: 4vw 3vw; margin: 4rem 0; }
+body .live-page .atlas-stage { border-radius: 0; }
+body .live-page .city-index a { border: 0; border-bottom: 1px solid #fff4; border-radius: 0; }
+body .live-page .atlas-info h2 { font-size: clamp(33px, 3.3vw, 58px); }
+body .live-page .atlas-map { background: #080c25; }
+@media (max-width: 940px) {
+  body footer { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  footer h2 { grid-column: 1/-1; }
+  body .artist-section { gap: 30px; }
+}
+@media (max-width: 719px) {
+  :root { --header-height: 58px; }
+  .masthead { padding-inline: 5vw; }
+  body .artist-section { display: flex; flex-direction: column; align-items: stretch; padding-block: 2.75rem; gap: 1.6rem; }
+  body .artist-section h2 { align-self: start; }
+  .homephoto { width: 80%; align-self: center; }
+  body .artist-bio { font-size: 21px; }
+  body .live-page h2 { font-size: 40px; }
+  body .mobile-menu summary { padding: 0; }
+  body footer li a { overflow-wrap: anywhere; }
+}
+#map, #archive, #upcoming, .show-list li { scroll-margin-top: clamp(16px, 2vw, 32px); }

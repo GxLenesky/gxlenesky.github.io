@@ -1,4 +1,5 @@
 ---
+import logo from '../assets/seika-logo.webp';
 import { artist } from '../data/site';
 const isQuant = Astro.url.pathname === '/quant/' || Astro.url.pathname === '/quant';
 const navigation = [
@@ -14,8 +15,8 @@ const navigation = [
 ---
 <header class="masthead">
   {isQuant
-    ? <a class="wordmark" href="/"><span aria-hidden="true">← </span>Home</a>
-    : <a class="wordmark" href="/" aria-label={`${artist.name}, home`}>{artist.name}</a>}
+    ? <a class="wordmark" href="/">Home</a>
+    : <a class="wordmark" href="/" aria-label={`${artist.name}, home`}><img src={logo.src} width={logo.width} height={logo.height} alt={artist.name} /></a>}
   <nav aria-label="Main navigation">
     {navigation.map(link => <a class={`wide-link${link.url === '/booking/' ? ' nav-booking' : ''}`} href={link.url} aria-current={Astro.url.pathname === link.url ? 'page' : undefined}>{link.label}</a>)}
     <details class="mobile-menu">
@@ -27,6 +28,12 @@ const navigation = [
   </nav>
 </header>
 <script>
+  const bar = document.querySelector('.masthead');
+  function updateBar() {
+    bar?.classList.toggle('rolled', window.scrollY > 22);
+  }
+  updateBar();
+  window.addEventListener('scroll', updateBar, { passive: true });
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
   if (menu) {
     document.addEventListener('pointerdown', event => {

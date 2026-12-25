@@ -5,22 +5,96 @@ const { shows, group, limit } = Astro.props;
 const formatDate = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <ol class="show-list" data-list={group} data-limit={limit}>
-  {shows.map((show, i) => (
-    <li hidden={limit !== undefined && i >= limit} id={`show-${show.id}`} data-city={show.city.toLowerCase()}>
-      <div class="show-date">
-        <time datetime={show.date}>{formatDate.format(new Date(show.date))}</time>
-        {show.timezone && <small>{show.timezone}</small>}
-      </div>
-      <div>
-        <h3>{show.event}</h3>
-      </div>
-      <div>
-        <p>{show.city} · {show.venue}</p>
-        <div class="show-links">
-          {show.official_url && <a href={show.official_url}>Event details</a>}
-          {show.ticket_url && <a data-ticket hidden={group === 'archive'} href={show.ticket_url}>Tickets</a>}
+  {shows.map((show, i) => {
+    const date = formatDate.format(new Date(show.date));
+    const [day, month, year] = date.split(' ');
+    return (
+      <li hidden={limit !== undefined && i >= limit} id={`show-${show.id}`} data-city={show.city.toLowerCase()}>
+        <div class="show-date">
+          <time datetime={show.date} aria-label={date}>
+            <b>{day}</b> <span>{month}</span> <span>{year}</span>
+          </time>
+          {show.timezone && <small>{show.timezone}</small>}
         </div>
-      </div>
-    </li>
-  ))}
+        <div class="show-bill">
+          <h3>{show.event}</h3>
+          <p><strong>{show.city}</strong> <span>{show.venue}</span></p>
+        </div>
+        {(show.official_url || show.ticket_url) && <div class="show-links">
+          {show.official_url && <a href={show.official_url} aria-label={`Event details for ${show.event}`}>Event details</a>}
+          {show.ticket_url && <a data-ticket hidden={group === 'archive'} href={show.ticket_url}>Tickets</a>}
+        </div>}
+      </li>
+    );
+  })}
 </ol>
+<style>
+  .show-list { list-style: none; margin: 0; padding: 0; }
+  li:not([hidden]) {
+    display: grid;
+    grid-template-columns: clamp(7rem, 12vw, 10.5rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.4rem;
+    padding-block: clamp(1.15rem, 2.1vw, 2rem);
+    border-top: 1px solid #d5ddff36;
+    overflow-wrap: anywhere;
+  }
+  li:last-child { border-bottom: 1px solid #d5ddff36; }
+  li:target time { color: var(--gold); }
+  time {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0 .6rem;
+    font-size: clamp(.8rem, 1.1vw, 1rem);
+    line-height: 1.2;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .06em;
+  }
+  time b { grid-row: span 2; font: 700 clamp(48px, 5vw, 76px)/.86 var(--display); color: var(--gold); padding-top: .11em; }
+  time span:last-child, small { color: #b4bcd3; font-weight: 400; }
+  small { display: block; }
+  h3 { font: 500 clamp(23px, 2.1vw, 32px)/1.16 var(--serif); margin: 0; text-wrap: pretty; }
+  p { margin: .46rem 0 0; color: #bec7dc; font-size: clamp(.875rem, 1.1vw, 1rem); line-height: 1.45; }
+  p strong { font-weight: 500; color: var(--ivory); }
+  p span::before { content: '/'; padding: 0 .45em; color: #8993ab; }
+  .show-links { display: flex; gap: .55rem; flex-wrap: wrap; justify-content: flex-end; }
+  .show-links a:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    background: #ffe8a8;
+    color: #0a1128;
+    padding: 0 1rem 0 1.25rem;
+    font-size: .9rem;
+    font-weight: 600;
+    mask-image: radial-gradient(circle at left, transparent 4px, black 4.5px),
+                radial-gradient(circle at right, transparent 4px, black 4.5px);
+    mask-composite: intersect;
+  }
+  .show-links a::after { content: ''; align-self: stretch; border-left: 1px dashed #2c2b3877; }
+  .show-links a:is(:hover,:focus-visible) { background: var(--gold); text-decoration: none; }
+  .show-links a:focus-visible { outline: 2px solid #0a1128; outline-offset: -6px; }
+  /* Past performances keep the same metadata in a smaller, quieter listing. */
+  [data-list="archive"] li { padding-block: 1.05rem; }
+  [data-list="archive"] time { display: inline; font-size: .9rem; letter-spacing: .03em; }
+  [data-list="archive"] time b { display: inline; font: inherit; color: inherit; padding: 0; }
+  [data-list="archive"] h3 { font-size: clamp(20px, 1.7vw, 26px); }
+  [data-list="archive"] p { margin-top: .25rem; font-size: .89rem; }
+  [data-list="archive"] .show-links a { background: #24304b; color: var(--ivory); }
+  [data-list="archive"] .show-links a::after { border-color: #fff6; }
+  [data-list="archive"] .show-links a:is(:hover,:focus-visible) { background: #394b71; outline-color: var(--ivory); }
+  @media (max-width: 719px) {
+    li:not([hidden]) { grid-template-columns: 4.2rem minmax(0, 1fr); align-items: start; gap: .8rem .85rem; }
+    time { display: block; font-size: .72rem; white-space: nowrap; }
+    time b { display: block; font-size: 2.8rem; }
+    h3 { font-size: 1.35rem; }
+    .show-links { grid-column: 2; justify-content: start; }
+    [data-list="archive"] li:not([hidden]) { grid-template-columns: 1fr; gap: .45rem; }
+    [data-list="archive"] .show-links { grid-column: 1; }
+    [data-list="archive"] time { color: var(--gold); font-size: .8rem; }
+  }
+</style>

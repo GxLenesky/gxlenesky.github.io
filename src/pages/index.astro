@@ -1,4 +1,5 @@
 ---
+import ActionMark from '../components/ActionMark.astro';
 import { getEntry } from 'astro:content';
 import ReleaseFeature from '../components/ReleaseFeature.astro';
 import '../styles/music.css';
@@ -8,6 +9,8 @@ import SignatureSong from '../components/SignatureSong.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import starPortrait from '../assets/stage/portrait-4-cut.webp';
+import Starlight from '../components/Starlight.astro';
 import Hero from '../components/Hero.astro';
 import ShowList from '../components/ShowList.astro';
 import { snapshot, shows } from '../data/schedule';
@@ -41,6 +44,10 @@ const jsonLd = {
         <p>Born in {artist.birthplace} and based in {artist.base}, {artist.name} writes, composes, and produces her own music. Her {artist.stats.recordings} original songs blend {artist.genreList}. Onstage, she brings those songs to life through precise choreography and powerful live vocals.</p>
         <p>At the heart of her live shows is <em>{artist.theme}</em>. Each stage becomes a place where, for the length of a song, someone you miss can feel close again.</p>
       </div>
+      <div class="homephoto">
+        <img src={starPortrait.src} width={starPortrait.width} height={starPortrait.height} alt="Mizuki Seika holding a star." loading="lazy" />
+        <Starlight shape="orbit" />
+      </div>
       <div class="home-presence">
         <dl class="home-stats">
           <div><dt>Original songs</dt><dd>{artist.stats.recordings}</dd></div>
@@ -49,9 +56,9 @@ const jsonLd = {
           <div><dt>Cities</dt><dd data-city-count>{snapshot.cities.size}</dd></div>
         </dl>
         <div class="home-presence-links">
-          <a class="archive-link" href="/music/">Explore music <span aria-hidden="true">→</span></a>
-          <a class="archive-link" href="/live/">Explore live shows <span aria-hidden="true">→</span></a>
-          <a class="archive-link" href="/about/">Read the story <span aria-hidden="true">→</span></a>
+          <a class="archive-link" href="/music/"><ActionMark name="record" />Explore music</a>
+          <a class="archive-link" href="/live/"><ActionMark name="calendar" />Explore live shows</a>
+          <a class="archive-link" href="/about/"><ActionMark name="story" />Read the story</a>
         </div>
       </div>
     </section>
@@ -59,7 +66,7 @@ const jsonLd = {
     <section class="next-shows" data-next-shows hidden={!snapshot.upcoming.length} aria-labelledby="next-heading">
       <div class="next-heading">
         <h2 id="next-heading">Upcoming Shows</h2>
-        <a href="/live/#upcoming">Full schedule →</a>
+        <a href="/live/#upcoming"><ActionMark name="calendar" />Full schedule</a>
       </div>
       <ShowList group="upcoming" limit={3} shows={snapshot.upcoming.map(s => shows[s.id])} />
     </section>

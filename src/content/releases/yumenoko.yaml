@@ -8,22 +8,22 @@ releaseDate: '2025-05-11'
 versions:
   - label: Vocaloid Ver.
     releaseDate: '2025-05-11'
-  - label: Mizuki Seika Vocal Ver.
+  - label: Vocal Ver.
     releaseDate: '2025-07-16'
 platforms:
-  - label: Spotify (Mizuki Seika Vocal Ver.)
+  - label: Spotify (Vocal Ver.)
     url: https://open.spotify.com/track/3CjQACz52D9O2hj1cdCs4s
-  - label: Apple Music (Mizuki Seika Vocal Ver.)
+  - label: Apple Music (Vocal Ver.)
     url: https://music.apple.com/us/album/yumenoko/6808014329?i=6808014331
-  - label: NetEase Music (Mizuki Seika Vocal Ver.)
+  - label: NetEase Music (Vocal Ver.)
     url: https://music.163.com/#/song?id=2723696169
   - label: NetEase Music (Vocaloid Ver.)
     url: https://music.163.com/#/song?id=2723110102
-  - label: YouTube Music (Mizuki Seika Vocal Ver.)
+  - label: YouTube Music (Vocal Ver.)
     url: https://music.youtube.com/watch?v=UYjSP0N5Vgs
-  - label: Audiomack (Mizuki Seika Vocal Ver.)
+  - label: Audiomack (Vocal Ver.)
     url: https://audiomack.com/mizukiseika0318/song/meng-zhi-zi
-  - label: Amazon Music (Mizuki Seika Vocal Ver.)
+  - label: Amazon Music (Vocal Ver.)
     url: https://music.amazon.com/es-co/albums/B0HHL3K8C7?trackAsin=B0HHL4BK2Y
 artist: 美月星华
 credits:

@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import Starlight from '../components/Starlight.astro';
+import Banner from '../components/Banner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -10,17 +12,16 @@ const mobile = layout(true);
 ---
 <BaseLayout title="Gallery — Mizuki Seika" description="Stage photography and portraits of Mizuki Seika." socialImage={gallery[0]?.image.src}>
   <Header />
+  <Banner page="gallery" />
   <main id="main" class="gallery">
-    <h1><span aria-hidden="true">✦</span>Gallery<span aria-hidden="true">✦</span></h1>
     <div class="wall" style={`--height:${desktop.height}cqw;--mobile-height:${mobile.height}cqw`}>
       {gallery.map(({ image, alt }, i) => {
         const slot = desktop.slots[i];
         const phone = mobile.slots[i];
-        const shape = image.height > image.width && i % 6 === 0 ? 'arch'
-          : image.width > image.height ? 'landscape' : 'portrait-frame';
         return (
-          <a href={image.src} class:list={['photo', shape]} aria-haspopup="dialog"
+          <a href={image.src} class="photo" aria-haspopup="dialog"
             style={`--top:${slot.top}cqw;--left:${slot.left}%;--width:${slot.width}%;--phone-top:${phone.top}cqw;--phone-left:${phone.left}%`}>
+            {i % 4 === 0 && <Starlight shape="sketch" />}
             <span class="print">
               <Image src={image} alt={alt} widths={[400, 800, 1280]}
                 sizes="(max-width: 680px) 44vw, (max-width: 1500px) 33vw, 486px"
@@ -80,68 +81,64 @@ const mobile = layout(true);
 </script>
 <style>
   .gallery {
-    container-type: inline-size; max-width: 94rem; margin: auto;
-    padding: 0 clamp(1.15rem, 6.5vw, 6rem) clamp(3rem, 8vw, 8rem);
-    position: relative; isolation: isolate;
+    container-type: inline-size;
+    max-width: 94rem;
+    margin: auto;
+    padding: clamp(33px, 4vw, 66px) clamp(1.15rem, 6.5vw, 6rem) 6vw;
+    overflow: clip;
+    background: linear-gradient(115deg, #070c21, #1b1332 50%, #070918);
+    position: relative;
+    isolation: isolate;
   }
-  .gallery::before {
-    content: ''; position: absolute; inset: 0; z-index: -1;
-    background:
-      radial-gradient(ellipse at 50% 7%, #384a6b55, transparent 49%),
-      radial-gradient(ellipse at 85% 57%, #4234543b, transparent 42%);
-  }
-  h1 {
-    display: flex; gap: .4em; align-items: center; justify-content: center;
-    margin: 0; padding: clamp(2.3rem, 4.5vw, 4.7rem) 0 clamp(2.4rem, 4.4vw, 4.5rem);
-    font-size: clamp(2.7rem, 5.4vw, 5.4rem); letter-spacing: .085em;
-  }
-  h1 span { display: flex; align-items: center; color: var(--gold); font: .2em/1 serif; letter-spacing: 0; gap: .5em; }
-  h1 span::before { content: ''; height: 1px; width: min(13vw, 10rem); background: linear-gradient(90deg, transparent, #e8c77bba); }
-  h1 span:last-child { transform: rotate(180deg); }
   .wall { position: relative; height: var(--height); }
   .photo {
-    position: absolute; top: var(--top); left: var(--left); width: var(--width);
-    --radius: 0; --rim: clamp(3px, .48cqw, 7px);
-    border-radius: var(--radius); cursor: zoom-in; outline-offset: .65rem;
-    box-shadow: 0 1rem 2.5rem #01061266;
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: var(--width);
+    cursor: zoom-in;
+    outline-offset: .65rem;
+    rotate: -2deg;
   }
-  .print { display: block; overflow: hidden; border-radius: inherit; background: #101829; }
+  .print { display: block; overflow: hidden; background: #f9efd8; padding: clamp(3px, .5vw, 8px); }
   .photo img { display: block; width: 100%; height: auto; }
-  .photo::before {
-    content: ''; position: absolute; inset: calc(-1 * var(--rim));
-    border: 1px solid #d6b77578; border-radius: inherit; pointer-events: none;
-  }
-  .arch { --radius: 50% 50% 0 0 / 30% 30% 0 0; }
-  .arch::before { border-color: #eed392bf; }
-  .arch::after {
-    content: '✦'; position: absolute; top: calc(-1 * var(--rim)); left: 50%;
-    transform: translate(-50%, -50%); padding: 0 .3em; color: #f6d794;
-    background: #152139; font: clamp(1rem, 1.65cqw, 1.5rem)/1 serif;
-  }
-  .landscape { --radius: 0 5cqw 0 5cqw; }
-  .portrait-frame::before {
-    border-color: #dec18eaa;
-    mask: linear-gradient(90deg, #000 10%, transparent 10% 90%, #000 90%),
-          linear-gradient(#000 7%, transparent 7% 93%, #000 93%);
-    mask-composite: intersect;
-  }
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .photo img { transition: transform .65s ease; }
-    .photo::before { transition: border-color .35s ease; }
     .photo:hover img { transform: scale(1.04); }
-    .photo:hover::before { border-color: var(--gold); }
   }
   @media (max-width: 42.5rem) {
     .wall { height: var(--mobile-height); }
     .photo { top: var(--phone-top); left: var(--phone-left); width: 48%; }
-    .landscape { --radius: 0 8cqw 0 8cqw; }
   }
   :global(html:has(.gallery dialog[open])) { overflow: hidden; }
-  dialog { position: fixed; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; border: 0; padding: 0; background: transparent; }
+  dialog {
+    position: fixed;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
   dialog[open] { display: grid; place-items: center; }
   dialog::backdrop { background: rgb(3 6 15 / 96%); }
   dialog img { display: block; max-width: 90vw; max-height: 93dvh; touch-action: pan-y pinch-zoom; }
-  button { position: absolute; top: calc(50% - 1.5rem); display: grid; place-items: center; width: 3rem; height: 3rem; font: 2rem/1 system-ui; color: var(--ivory); background: #070d1d99; border: 0; border-radius: 50%; cursor: pointer; }
+  button {
+    position: absolute;
+    top: calc(50% - 1.5rem);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    font: 2rem/1 system-ui;
+    color: var(--ivory);
+    background: #070d1d99;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
   button:hover { color: var(--gold); }
   .previous { left: 1vw; }
   .next, .close { right: 1vw; }
@@ -152,4 +149,25 @@ const mobile = layout(true);
     .previous { left: 28%; }
     .next { right: 28%; }
   }
+  .photo:nth-child(2n) { rotate: 2deg; }
+  .gallery .photo:nth-child(3n+1) .print { background: var(--gold); }
+  .photo:nth-child(3n)::after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: -3%;
+    left: 32%;
+    width: 34%;
+    height: clamp(10px, 2vw, 34px);
+    background: #ffe6abce;
+    transform: rotate(-8deg);
+    clip-path: polygon(0 0, 100% 0, 97% 35%, 99% 69%, 97% 100%, 0 100%, 2% 75%, 0 46%, 2% 22%);
+  }
+  .gallery .wall { margin-top: 1.5rem; }
+  @media (max-width: 719px) {
+    .photo { rotate: -1deg; }
+    .photo:nth-child(2n) { rotate: 1deg; }
+    .gallery .wall { margin-top: 2px; }
+  }
+  .gallery .photo :global(.sketch) { top: 1%; right: -10%; width: 35%; }
 </style>

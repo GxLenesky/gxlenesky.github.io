@@ -1,27 +1,243 @@
 ---
+import ActionMark from './ActionMark.astro';
 import { artist } from '../data/site';
-import sky from '../assets/starry-night.webp';
-import portrait from '../assets/life-1-cutout.webp';
-import logo from '../assets/seika-logo.webp';
+import { snapshot, shows } from '../data/schedule';
+import portrait from '../assets/stage/stage-1-cut.webp';
+import Starlight from './Starlight.astro';
+const nextShow = snapshot.upcoming[0];
+const date = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
-<section class="hero" aria-labelledby="artist-name">
-  <img class="sky" src={sky.src} width={sky.width} height={sky.height} alt="" />
-  <div class="shade"></div>
-  <img class="portrait" src={portrait.src} width={portrait.width} height={portrait.height} alt="" fetchpriority="high" />
-  <div class="hero-copy">
-    <p class="theme">{artist.theme}</p>
-    <h1 id="artist-name"><img src={logo.src} width={logo.width} height={logo.height} alt={artist.name} /></h1>
+<div class="opening">
+  <section class="hero" aria-label={artist.name}>
+    <div class="stage" aria-hidden="true">
+      <div class="moon"></div>
+      <svg class="rays" viewBox="0 0 1440 795" fill="none" stroke="#ffe5a7">
+        <path opacity=".5" d="M-5 689 Q1050 504 1460 125"/>
+        <path opacity=".25" d="M-5 680 Q1000 486 1460 122"/>
+      </svg>
+      <div class="hands">
+        <img src={portrait.src} width={portrait.width} height={portrait.height} alt="" fetchpriority="high" />
+        <Starlight shape="flare" />
+      </div>
+    </div>
+    <div class="title-block">
+      <p class="song">{artist.theme}</p>
+      <h1 aria-label={artist.name}>
+        {artist.name.split(' ').map(word => <span>{word}</span>)}
+        <Starlight shape="tail" />
+      </h1>
+    </div>
     <p class="roles">
       {artist.roles.split(' · ').map((role, i) => <span>{i > 0 && <span class="role-divider"> · </span>}{role}</span>)}
     </p>
     <div class="actions">
       <details class="listen">
-        <summary class="primary">Listen <span aria-hidden="true" class="chevron"></span></summary>
+        <summary class="primary"><ActionMark name="record" />Listen</summary>
         <ul>
-          {artist.links.listen.map(link => <li><a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a></li>)}
+          {artist.links.listen.map(link => <li><a href={link.url}>{link.label}</a></li>)}
         </ul>
       </details>
-      <a class="research-link" href="/quant/">Quant &amp; Research <span aria-hidden="true">→</span></a>
+      <a class="research-link" href="/quant/"><ActionMark name="chart" />Quant &amp; Research</a>
     </div>
-  </div>
-</section>
+  </section>
+  {snapshot.upcoming.map(({ id }) => (
+    <a class="ticket" data-next-ticket={id} hidden={id !== nextShow?.id} href="/live/#upcoming">
+      <b>Next Show</b><i aria-hidden="true">✦</i>
+      <time datetime={shows[id].date}>{date.format(new Date(shows[id].date))}</time>
+      <strong>{shows[id].city} · {shows[id].venue}</strong>
+      <span>{shows[id].event}</span>
+      <small>View show</small>
+    </a>
+  ))}
+  <a class="ticket fallback" data-song-ticket hidden={!!nextShow} href="/music/the-starry-night/">
+    <b>Signature Song</b><i aria-hidden="true">✦</i>
+    <strong>{artist.theme}</strong><span>Listen in Chinese · Listen in English · Watch live</span>
+  </a>
+</div>
+<style>
+  /* Reserve the actual ticket height before laying out the portrait and name. */
+  .opening {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: min(100svh, max(612px, 62.5vw));
+    min-height: 470px;
+  }
+  .hero {
+    container-type: size;
+    position: relative;
+    isolation: isolate;
+    background: url('../assets/stardust.svg'), radial-gradient(ellipse at 70% 70%, #1738ab, #091941 45%, #030715 84%);
+  }
+  .stage, .stage::after { position: absolute; inset: 0; overflow: hidden; z-index: -1; }
+  .stage::after { content: ''; z-index: auto; background: radial-gradient(ellipse 30% 37% at 25% 93%, #040b25ef, transparent); }
+  .moon {
+    position: absolute;
+    top: 15.35%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url('../assets/covers/the-starry-night.webp') center/cover;
+    outline: 1px solid #fce79680;
+    outline-offset: 1.5vw;
+    box-shadow: 0 0 0 .8vw #07142c60, 0 0 0 calc(.8vw + 1px) #fce7965c;
+  }
+  .rays { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hands { position: absolute; top: 14.5%; }
+  .hands img { display: block; width: 100%; height: auto; }
+  .hands :global(.flare) { width: 4%; left: 31.28%; top: 13.8%; }
+  .title-block, .roles, .hero .actions { position: absolute; left: 3.3%; margin: 0; }
+  .title-block { bottom: 23.5%; }
+  .song { margin: 0 0 7cqh; font: clamp(16px, 1.53vw, 30px) var(--serif); letter-spacing: .27em; text-transform: uppercase; }
+  .song::after, .stage:before { content: '✦'; color: #ffe183; position: absolute; left: 31vw; top: 0; }
+  .stage:before { left: 92%; top: 16%; font-size: 2.5vw; }
+  .hero h1 {
+    position: relative;
+    width: max-content;
+    margin: 0 0 0 -.025em;
+    font: 700 min(19vw, 31cqh)/.8 var(--display);
+    letter-spacing: 0;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .hero h1 span { display: block; }
+  .hero :global(.tail) { width: 100%; left: -4%; top: 64%; }
+  .roles { bottom: 14%; font-size: clamp(15px, 1.32vw, 28px); font-weight: 500; text-shadow: 0 1px 4px #03091a; }
+  .roles>span { white-space: nowrap; }
+  .hero .actions { bottom: 3.6%; margin: 0; gap: 4.6vw; align-items: center; }
+  .actions .primary {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: none;
+    font-size: clamp(16px, 1.34vw, 24px);
+    padding: 0;
+    min-width: 0;
+  }
+  .actions .research-link { font-size: clamp(14px, 1.2vw, 20px); color: #fff; }
+  .actions .research-link :global(.action-mark) { color: var(--gold); }
+  .actions .research-link:hover, .primary:hover { color: var(--gold); text-decoration: none; }
+  .listen { position: relative; }
+  .listen ul { position: absolute; bottom: 100%; width: 210px; max-height: 58svh; overflow: auto; box-shadow: 0 10px 28px #0006; }
+  .ticket {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3.1%;
+    gap: 1.4vw;
+    background: var(--gold);
+    color: var(--midnight);
+    min-height: clamp(74px, min(7.3vw, 12svh), 115px);
+  }
+  .ticket small {
+    display: grid;
+    gap: .4rem;
+    text-align: center;
+    font: 700 .68rem/1 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ticket small::before {
+    content: '';
+    height: clamp(18px, 2vw, 32px);
+    background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px,
+      currentColor 3px 6px, transparent 6px 8px, currentColor 8px 10px, transparent 10px 14px,
+      currentColor 14px 15px, transparent 15px 17px);
+  }
+  @media (max-width: 719px) {
+    .ticket small { grid-column: 3; grid-row: 1 / 3; font-size: .57rem; letter-spacing: .06em; }
+    .ticket small::before { height: 22px; }
+  }
+  .ticket[hidden] { display: none; }
+  .ticket:hover { background: #ffeb83; text-decoration: none; }
+  .ticket:focus-visible { outline-color: #05102b; outline-offset: -5px; }
+  .ticket b { font: 700 clamp(27px, 3.1vw, 51px)/1 var(--display); text-transform: uppercase; padding-top: .15em; }
+  .ticket i { font: normal 2vw serif; }
+  .ticket time {
+    font: bold clamp(15px, 1.43vw, 24px) Menlo, monospace;
+    text-transform: uppercase;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding-right: 2vw;
+    border-right: 1px dashed #10142877;
+    white-space: nowrap;
+  }
+  .ticket strong { font-size: clamp(16px, 1.5vw, 24px); }
+  .ticket span { font-size: clamp(14px, 1.2vw, 19px); font-weight: 500; max-width: 39%; }
+  .ticket:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .2em; }
+  @media (min-width: 720px), (min-width: 540px) and (max-height: 530px) {
+    .hands { width: min(77.43%, 171cqh); left: 69%; transform: translateX(-50%); }
+    .moon { width: min(50%, 109cqh); left: 69%; transform: translateX(-50%); }
+  }
+  @media (max-width: 1100px) {
+    .roles>span:last-child { display: block; }
+    .roles>span:last-child .role-divider { display: none; }
+    .title-block { bottom: 28%; }
+    .hero h1 { font-size: min(19vw, 27cqh); }
+    .ticket span { display: none; }
+    .hands { width: min(max(77.43%, 662px), 171cqh); top: 15%; }
+    .song::after { display: none; }
+  }
+  @media (min-width: 720px) and (min-aspect-ratio: 19/10) {
+    .title-block { bottom: 24%; }
+    .hero h1 { font-size: 29cqh; }
+    .song { font-size: min(1.5vw, 3.4cqh); margin-bottom: 7cqh; }
+    .hero .actions { bottom: 2%; }
+    .roles { font-size: min(1.32vw, 3.25cqh); }
+  }
+  @media (min-width: 540px) and (max-height: 530px) {
+    .ticket small { display: none; }
+    .opening { min-height: 320px; }
+    .hero .hands, .hero .moon { top: max(18%, var(--header-height)); left: 72%; }
+    .title-block { bottom: 33%; }
+    .hero h1 { font-size: 19cqh; }
+    .song { font-size: 13px; margin-bottom: 5cqh; }
+    .roles { bottom: 45px; font-size: 13px; }
+    .hero .actions { bottom: 0; }
+    .ticket { min-height: 58px; }
+    .ticket strong { font-size: 14px; }
+  }
+  @media (max-width: 539px), (max-width: 719px) and (min-height: 531px) {
+    .opening { height: min(100svh, 220vw); min-height: 550px; }
+    .moon { width: min(95vw, 60cqh); left: 50%; transform: translateX(-50%); top: 11.8%; }
+    .hands { top: 14%; width: min(162vw, 103cqh); left: 47%; transform: translateX(-50%); }
+    .stage::after { background: linear-gradient(transparent 36%, #050919bd 58%, #050919 83%); }
+    .title-block { bottom: max(21.5%, 121px); left: 5%; }
+    .hero h1 { font-size: min(32vw, 19cqh); }
+    .hero :global(.tail) { width: 94%; top: 65%; }
+    .song {
+      position: absolute;
+      top: 67%;
+      left: 97%;
+      margin: 0;
+      white-space: nowrap;
+      text-transform: none;
+      letter-spacing: 0;
+      font: 500 min(3.85vw, 3cqh) var(--serif);
+    }
+    .song::after { display: none; }
+    .roles, .hero .actions { left: 5%; }
+    .roles { bottom: max(11%, 62px); font-size: clamp(14px, 4vw, 18px); line-height: 1.28; }
+    .hero .actions { bottom: 1.8%; gap: min(8vw, 2rem); }
+    .ticket { min-height: 86px; display: grid; grid-template-columns: 34% 1fr auto; gap: 4px min(2.5vw, 12px); padding: 12px 5vw; }
+    .ticket b { font-size: clamp(24px, 6.6vw, 35px); }
+    .ticket time { grid-column: 1; grid-row: 2; font-size: clamp(12px, 3.3vw, 16px); border-right: none; }
+    .ticket strong {
+      grid-column: 2;
+      grid-row: 1/3;
+      font-size: clamp(14px, 3.9vw, 19px);
+      line-height: 1.5;
+      border-left: 1px dashed #090e2066;
+      padding-left: 12px;
+    }
+    .ticket i { display: none; }
+    .ticket.fallback { grid-template-columns: 42% 1fr; }
+    .ticket.fallback b { grid-row: 1/3; }
+  }
+  @media (max-width: 539px) and (max-height: 635px) {
+    .hero h1 { font-size: 16cqh; }
+    .hands { width: 94cqh; top: 15%; }
+    .moon { width: 55cqh; top: 14%; }
+  }
+</style>

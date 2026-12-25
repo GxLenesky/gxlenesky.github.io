@@ -1,6 +1,6 @@
 ---
 import { artist } from '../data/site';
-import sky from '../assets/starry-night.webp';
+
 import '../styles/global.css';
 
 interface Props {
@@ -11,7 +11,6 @@ interface Props {
   ogType?: 'website' | 'music.song' | 'profile';
   siteName?: string | null;
   noindex?: boolean;
-  starryBackdrop?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -21,12 +20,13 @@ const {
   ogType = 'website',
   siteName = artist.name,
   noindex = false,
-  starryBackdrop = false,
   jsonLd,
   title = `${artist.name} — Official Website`,
   description = `${artist.name} — ${artist.roles}. Explore the music and world of The Starry Night.`,
 } = Astro.props;
 
+const route = Astro.url.pathname.replace(/\/+$/, '');
+const kind = route.startsWith('/music/') ? 'single' : route.slice(1) || 'home';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const resolvedSocialImage = socialImage ? new URL(socialImage, Astro.site).href : null;
 const resolvedSocialAlt = socialImageAlt ?? (socialImage === '/og-default.jpg' ? `Portrait of ${artist.name}` : title);
@@ -36,11 +36,11 @@ const resolvedSocialAlt = socialImageAlt ?? (socialImage === '/og-default.jpg' ?
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#070d1d" />
+    <meta name="theme-color" content="#050919" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/cormorant-sc-600.woff2" as="font" type="font/woff2" crossorigin />
+
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content={ogType} />
@@ -57,8 +57,7 @@ const resolvedSocialAlt = socialImageAlt ?? (socialImage === '/og-default.jpg' ?
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
     <title>{title}</title>
   </head>
-  <body class={starryBackdrop ? 'starry-page' : undefined}>
-    {starryBackdrop && <div class="starry-backdrop" aria-hidden="true"><img src={sky.src} width={sky.width} height={sky.height} alt="" /></div>}
+  <body data-kind={kind}>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
   </body>

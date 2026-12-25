@@ -16,7 +16,14 @@ import { clocks } from '../data/schedule';
       for (const node of document.querySelectorAll('[data-city-count]')) node.textContent = String(view.cities.size);
 
       const preview = document.querySelector<HTMLElement>('[data-next-shows]');
-      if (preview) preview.hidden = !view.upcoming.length;
+      if (preview) {
+        preview.hidden = !view.upcoming.length;
+        const nextId = view.upcoming[0]?.id;
+        for (const ticket of document.querySelectorAll<HTMLElement>('[data-next-ticket]')) {
+          ticket.hidden = Number(ticket.dataset.nextTicket) !== nextId;
+        }
+        document.querySelector('[data-song-ticket]')?.toggleAttribute('hidden', nextId !== undefined);
+      }
       for (const group of ['archive', 'upcoming'] as const) {
         const list = document.querySelector<HTMLOListElement>(`[data-list="${group}"]`);
         if (!list) continue;
@@ -34,6 +41,7 @@ import { clocks } from '../data/schedule';
         document.querySelector(`[data-empty="${group}"]`)?.toggleAttribute('hidden', entries.length > 0);
       }
       document.querySelector('.tour-atlas')?.toggleAttribute('hidden', !view.archive.length);
+      document.querySelector('.live-tools a[href="#map"]')?.toggleAttribute('hidden', !view.archive.length);
       for (const item of document.querySelectorAll<HTMLElement | SVGGElement>('[data-map-city]')) {
         const city = view.cities.get(item.dataset.mapCity!);
         item.toggleAttribute(item instanceof SVGElement ? 'data-empty-city' : 'hidden', !city);

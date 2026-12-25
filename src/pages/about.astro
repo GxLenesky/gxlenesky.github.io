@@ -7,7 +7,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { artist } from '../data/site';
 import { snapshot } from '../data/schedule';
-import artistPhoto from '../assets/stage/stage-5-cut.webp';
+import Starlight from '../components/Starlight.astro';
+import bow from '../assets/gallery/stage-12.webp';
 import stageFrame from '../assets/stage/stage-1-cut.webp';
 import goldenStar from '../assets/stage/portrait-4-cut.webp';
 import stageHeart from '../assets/stage/stage-7-cut.webp';
@@ -46,25 +47,20 @@ const beats = [
   },
 ];
 ---
-<BaseLayout title="About Mizuki Seika — The Starry Night" description="Meet independent idol and singer-songwriter Mizuki Seika and discover how a wish for reunion became her signature song and the heart of her live performances." starryBackdrop>
+<BaseLayout title="About Mizuki Seika — The Starry Night" description="Meet independent idol and singer-songwriter Mizuki Seika and discover how a wish for reunion became her signature song and the heart of her live performances.">
   <Header />
   <main id="main" class="editorial-page">
     <section class="editorial-hero about-intro" aria-labelledby="about-heading">
-      <div class="editorial-title">
-        <p class="theme">The artist</p>
-        <h1 id="about-heading">Mizuki Seika</h1>
-      </div>
-      <div class="cutout-wrap">
-        <img class="cutout-img" src={artistPhoto.src} width={artistPhoto.width} height={artistPhoto.height} alt="Mizuki Seika singing into a gold microphone on stage." fetchpriority="high" />
-      </div>
+      <img class="bow" src={bow.src} width={bow.width} height={bow.height} alt="Mizuki Seika bowing to the audience." fetchpriority="high" />
       <div class="editorial-copy">
+        <h1 id="about-heading">The Artist</h1>
         <p class="editorial-lead">Mizuki Seika is an independent idol, singer‑songwriter, and music producer from {artist.birthplace}, now based in {artist.base}. Her {artist.stats.recordings} original songs blend {artist.genreList}.</p>
         <p class="editorial-lead">She has performed <span data-show-count>{snapshot.archive.length}</span> shows across <span data-city-count>{snapshot.cities.size}</span> cities and built a worldwide following of {artist.stats.followers}. At the heart of every performance is a wish she shares with her audience.</p>
         <p class="stage-wish"><a href="#lore">For one song, let us be together again.</a></p>
         <div class="action-row">
-          <a class="btn-gold" href="/music/">Explore music →</a>
-          <a class="btn-outline" href="/live/">Live &amp; tour →</a>
-          <a class="btn-outline" href="/booking/">Press &amp; booking →</a>
+          <a class="btn-gold" href="/music/">Explore music</a>
+          <a class="btn-outline" href="/live/">Live &amp; tour</a>
+          <a class="btn-outline" href="/booking/">Press &amp; booking</a>
         </div>
       </div>
       <dl class="about-facts">
@@ -82,6 +78,7 @@ const beats = [
       <span class="nebula-orb nebula-three" aria-hidden="true"></span>
 
       <header class="story-top">
+        <Starlight shape="orbit" />
         <p class="story-name" lang="zh-Hans">美月星华</p>
         <h2 id="story-title">The Starry Night</h2>
         <p class="story-meaning">My name, Mizuki Seika, holds the beauty of the moon and the radiance of the stars.</p>
@@ -108,6 +105,7 @@ const beats = [
               {beat.paragraphs.map(paragraph => <p>{paragraph}</p>)}
             </div>
             <div class="cutout-wrap">
+              <Starlight shape="orbit" />
               <img class="cutout-img" src={beat.image.src} width={beat.image.width} height={beat.image.height} alt={beat.alt} loading="lazy" />
             </div>
           </div>

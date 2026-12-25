@@ -1,4 +1,6 @@
 ---
+import Starlight from '../components/Starlight.astro';
+import moon from '../assets/covers/the-starry-night.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -17,11 +19,11 @@ const links = [
   title="Page Not Found — Mizuki Seika"
   description="The page you are looking for could not be found."
   noindex
-  starryBackdrop
 >
   <Header />
   <main id="main" class="editorial-page not-found">
     <section class="glass-panel not-found-card" aria-labelledby="not-found-title">
+      <div class="missing" aria-hidden="true">4<img alt="" src={moon.src} width={moon.width} height={moon.height} />4<Starlight shape="orbit" /></div>
       <p class="theme">404 · Off the Star Chart</p>
       <h1 id="not-found-title">Page Not Found</h1>
       <p class="editorial-lead">This page may have moved or does not exist. Choose a destination below to return to the site.</p>
@@ -44,8 +46,6 @@ const links = [
     width: min(100%, 44rem);
     text-align: center;
   }
-  .not-found-card .theme { justify-content: center; }
-  .not-found-card .theme::before { display: none; }
   .not-found-card .editorial-lead { margin: 0 auto; }
   .not-found-links {
     display: flex;

@@ -1,4 +1,5 @@
 ---
+import ActionMark from './ActionMark.astro';
 import world from '../assets/world-land.svg?url';
 import { cityLocations } from '../data/city-locations';
 import { snapshot, shows } from '../data/schedule';
@@ -8,7 +9,7 @@ const entries = [...cityNames].map(([key, name]) => ({
   key, name, count: snapshot.cities.get(key)?.count ?? 0, first: snapshot.cities.get(key)?.first,
 })).sort((a,b) => b.count - a.count || a.key.localeCompare(b.key));
 ---
-<div class="tour-atlas" hidden={!snapshot.archive.length}>
+<div id="map" class="tour-atlas" hidden={!snapshot.archive.length}>
   <div class="atlas-info">
     <h2>Performance map</h2>
     <dl class="atlas-stats">
@@ -20,12 +21,12 @@ const entries = [...cityNames].map(([key, name]) => ({
         <li data-map-city={city.key} hidden={!city.count}><a href={`#show-${city.first}`} data-select-city={city.key}>{city.name}<span>{city.count}</span></a></li>
       ))}
     </ul>
-    <a class="archive-jump" href="#archive">View archive ↓</a>
+    <a class="archive-jump" href="#archive"><ActionMark name="archive" />View archive</a>
   </div>
   <div class="atlas-stage">
     <div class="atlas-map-bar" hidden>
       <span class="atlas-map-city"></span>
-      <button type="button" class="atlas-reset">← Show all cities</button>
+      <button type="button" class="atlas-reset">Show all cities</button>
     </div>
     <svg class="atlas-map" viewBox="0 0 720 360" role="group" aria-label="World map of archived performances">
       <defs>
@@ -63,7 +64,6 @@ const entries = [...cityNames].map(([key, name]) => ({
     const mapBar = atlas.querySelector<HTMLElement>('.atlas-map-bar')!;
     const mapCity = atlas.querySelector<HTMLElement>('.atlas-map-city')!;
     const reset = atlas.querySelector<HTMLButtonElement>('.atlas-reset')!;
-    const summary = document.querySelector<HTMLElement>('.archive-selection')!;
     let selectedCity = '';
     let view = { x: 0, y: 0, w: 720, h: 360 };
     let dragging = false;
@@ -138,7 +138,6 @@ const entries = [...cityNames].map(([key, name]) => ({
     function select(city: string) {
       highlight();
       selectedCity = city;
-      const rows = document.querySelectorAll<HTMLElement>('[data-list="archive"] li');
       let name = '';
       let count = 0;
       applyView(0, 0, 720, 360);
@@ -147,20 +146,19 @@ const entries = [...cityNames].map(([key, name]) => ({
         control.classList.toggle('selected', active);
         if (active) control.setAttribute('aria-current', 'true');
         else control.removeAttribute('aria-current');
-        if (active && control instanceof HTMLElement) name = control.firstChild?.textContent ?? city;
+        if (active && control instanceof HTMLElement) {
+          name = control.firstChild?.textContent ?? city;
+          count = Number(control.querySelector('span')!.textContent);
+        }
         if (active && control.dataset.x) {
           applyView(Number(control.dataset.x) - 36, Number(control.dataset.y) - 18, 72, 36);
         }
-      });
-      rows.forEach(row => {
-        row.hidden = Boolean(city && row.dataset.city !== city);
-        if (!row.hidden) count++;
       });
       const label = city ? `${name} · ${count} ${count === 1 ? 'show' : 'shows'}` : '';
       showNearby(city);
       mapBar.hidden = !city;
       mapCity.textContent = label;
-      summary.textContent = label;
+      document.dispatchEvent(new CustomEvent('archive-filter', { detail: { city, name } }));
     }
 
     svg.addEventListener('pointerdown', event => {
@@ -225,6 +223,7 @@ const entries = [...cityNames].map(([key, name]) => ({
       const target = control.dataset.selectCity!;
       select(selectedCity === target ? '' : target);
     }));
+    document.addEventListener('archive-reset', () => select(''));
     reset.addEventListener('click', () => {
       const prev = atlas.querySelector<HTMLAnchorElement>('.city-index .selected');
       select('');

@@ -1,5 +1,7 @@
 ---
+import ActionMark from '../../components/ActionMark.astro';
 import { getCollection } from 'astro:content';
+import Starlight from '../../components/Starlight.astro';
 import ReleaseListening from '../../components/ReleaseListening.astro';
 import ReleaseDate from '../../components/ReleaseDate.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -11,6 +13,16 @@ export async function getStaticPaths() {
   return (await getCollection('releases')).map(({ id, data }) => ({ params: { slug: id }, props: { release: data } }));
 }
 const { release: r } = Astro.props;
+const inks: Record<string, [string, string]> = {
+  'the-dark-side-of-the-moon': ['#a9d4ff', '#102a55'],
+  'summer-love-rehearsal': ['#ffac98', '#5d2741'],
+  'on-the-origin-of-species': ['#ffcd75', '#523520'],
+  'the-starry-night': ['#ffdd3f', '#183783'],
+  'yumenoko': ['#fff05a', '#52410b'],
+  'twilight-of-the-owls': ['#edc087', '#473032'],
+  'because-i-love-you': ['#71e5d8', '#263068'],
+};
+const [accent, wash] = inks[Astro.params.slug ?? ''] ?? ['#ffdf3b', '#102447'];
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,23 +42,25 @@ const jsonLd = {
   ...(r.platforms.length ? { sameAs: r.platforms.map(p => p.url) } : {}),
 };
 ---
-<BaseLayout title={`${r.title} · ${r.englishTitle} — Mizuki Seika`} description={`${r.englishTitle} by ${r.artist}. Listen to the release and read the story and lyrics.`} socialImage={r.cover.src} socialImageAlt={r.coverAlt} ogType="music.song" jsonLd={jsonLd} starryBackdrop>
+<BaseLayout title={`${r.title} · ${r.englishTitle} — Mizuki Seika`} description={`${r.englishTitle} by ${r.artist}. Listen to the release and read the story and lyrics.`} socialImage={r.cover.src} socialImageAlt={r.coverAlt} ogType="music.song" jsonLd={jsonLd}>
   <Header />
-  <main id="main" class="music-page">
-    <a class="music-link" href="/music/">← All music</a>
+  <main id="main" class="music-page" style={`--accent:${accent}; --wash:${wash}`}>
+    <a class="music-link" href="/music/"><ActionMark name="record" />All music</a>
     <div class="release-lead">
-      <img src={r.cover.src} width={r.cover.width} height={r.cover.height} alt={r.coverAlt} fetchpriority="high" />
+      <div class="sleeve">
+        <img src={r.cover.src} width={r.cover.width} height={r.cover.height} alt={r.coverAlt} fetchpriority="high" />
+        <Starlight shape="sketch" />
+      </div>
       <div>
-        {(r.genre || r.releaseDate) && <p class="theme">{r.genre}{r.releaseDate && <ReleaseDate date={r.releaseDate} />}</p>}
+        {(r.genre || r.releaseDate) && <p class="release-info">{r.genre && <span>{r.genre}</span>}{r.releaseDate && <ReleaseDate date={r.releaseDate} />}</p>}
         <p class="original-title" lang={r.titleLanguage}>{r.title}</p>
         <h1>{r.englishTitle}</h1>
         <ReleaseListening release={r} />
         <div class="release-actions">
-          {r.lyrics.length > 0 && <a class="music-link" href="#lyrics">Read lyrics ↓</a>}
-          {r.liveVideo && <a class="music-link" href={r.liveVideo}>Watch live performance ↗</a>}
-          {r.officialVideo && <a class="music-link" href={r.officialVideo}>Official music video ↗</a>}
+          {r.lyrics.length > 0 && <a class="music-link" href="#lyrics"><ActionMark name="lyrics" />Read lyrics</a>}
+          {r.liveVideo && <a class="music-link" href={r.liveVideo}><ActionMark name="video" />Watch live performance</a>}
+          {r.officialVideo && <a class="music-link" href={r.officialVideo}><ActionMark name="video" />Official music video</a>}
         </div>
-
       </div>
     </div>
     {r.story && <section class="sleeve-section"><h2>Behind the song</h2><div>

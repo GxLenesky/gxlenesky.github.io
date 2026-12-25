@@ -43,14 +43,14 @@ const groups = groupPlatforms(release.platforms, release.versions);
     <template>
       <iframe src={playerUrl} title={`Spotify player — ${release.englishTitle}`} width="100%" height="152" allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
     </template>
-    <noscript><a href={track.url}>Open this track on Spotify ↗</a></noscript>
+    <noscript><a href={track.url}>Open this track on Spotify</a></noscript>
   </details>}
   <details class="services">
-    <summary>Streaming platforms <span class="chevron" aria-hidden="true"></span></summary>
+    <summary>Streaming platforms</summary>
     <div class="platform-groups">
       {groups.map(group => <div class="platform-group">
         {group.heading && <p class="platform-version">{group.heading}</p>}
-        <ul>{group.links.map(link => <li><a href={link.url}><span>{link.label}</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>)}</ul>
+        <ul>{group.links.map(link => <li><a href={link.url}><span>{link.label}</span></a></li>)}</ul>
       </div>)}
     </div>
   </details>
@@ -88,9 +88,8 @@ const groups = groupPlatforms(release.platforms, release.versions);
     transition: border-color .2s ease, background-color .2s ease, color .2s ease;
   }
   .services a:hover, .services a:focus-visible { border-color: var(--gold); background: rgba(232, 199, 123, .08); color: var(--ivory); }
-  .ext-arrow { color: var(--gold); font-size: .88rem; flex-shrink: 0; transition: transform .2s ease; }
-  .services a:hover .ext-arrow { transform: translate(2px, -2px); }
-  .services[open] .chevron { transform: rotate(225deg); }
+  .services summary::after { content: '+'; color: var(--gold); font-size: 1.15rem; }
+  .services[open] summary::after { content: '−'; }
   @media (max-width: 30rem) {
     .services ul { grid-template-columns: 1fr; }
   }
