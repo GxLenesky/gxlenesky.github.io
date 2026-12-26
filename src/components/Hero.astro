@@ -1,7 +1,7 @@
 ---
 import ActionMark from './ActionMark.astro';
 import { artist } from '../data/site';
-import { snapshot, shows } from '../data/schedule';
+import { snapshot } from '../data/schedule';
 import portrait from '../assets/stage/stage-1-cut.webp';
 import Starlight from './Starlight.astro';
 const nextShow = snapshot.upcoming[0];
@@ -40,12 +40,12 @@ const date = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', 
       <a class="research-link" href="/quant/"><ActionMark name="chart" />Quant &amp; Research</a>
     </div>
   </section>
-  {snapshot.upcoming.map(({ id }) => (
+  {snapshot.upcoming.map(({ id, date: day, city, venue, event }) => (
     <a class="ticket" data-next-ticket={id} hidden={id !== nextShow?.id} href="/live/#upcoming">
       <b>Next Show</b><i aria-hidden="true">✦</i>
-      <time datetime={shows[id].date}>{date.format(new Date(shows[id].date))}</time>
-      <strong>{shows[id].city} · {shows[id].venue}</strong>
-      <span>{shows[id].event}</span>
+      <time datetime={day}>{date.format(new Date(day))}</time>
+      <strong>{city} · {venue}</strong>
+      <span>{event}</span>
       <small>View show</small>
     </a>
   ))}

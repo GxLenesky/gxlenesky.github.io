@@ -1,21 +1,20 @@
 import { shows } from './schedule';
 
-// Selected performances are keyed by date, independent of CSV order.
+// Editorial titles can span multiple performances, in the order shown on Booking.
 const selections = [
-  { dates: ['2026-11-21'], title: 'Anime USA', state: 'VA' },
-  { dates: ['2026-11-08'], title: 'Mini Iwai', state: 'FL' },
-  { dates: ['2026-11-07'], title: 'Toon Fusion Oklahoma', state: 'OK' },
-  { dates: ['2026-10-24', '2026-10-25'], title: 'Plum Valley Idol Festival', state: 'CA' },
-  { dates: ['2026-10-11'], title: 'Sekaicon', state: 'OH' },
-  { dates: ['2026-09-19'], title: 'GAMEmason Idol Fes', state: 'VA' },
-  { dates: ['2026-09-12', '2026-09-13'], title: 'JAPAN Fes', state: 'NY' },
+  { ids: [76], title: 'Anime USA', state: 'VA' },
+  { ids: [75], title: 'Mini Iwai', state: 'FL' },
+  { ids: [74], title: 'Toon Fusion Oklahoma', state: 'OK' },
+  { ids: [72, 73], title: 'Plum Valley Idol Festival', state: 'CA' },
+  { ids: [71], title: 'Sekaicon', state: 'OH' },
+  { ids: [70], title: 'GAMEmason Idol Fes', state: 'VA' },
+  { ids: [68, 69], title: 'JAPAN Fes', state: 'NY' },
 ];
 
-export const appearances = selections.map(({ dates, title, state }) => {
-  const cities = dates.map(date => {
-    const show = shows.find(entry => entry.date === date && entry.event.startsWith(title));
-    if (!show) throw new Error(`Selected appearance missing from shows.csv: ${title}, ${date}`);
-    return show.city;
-  });
-  return { year: dates[0].slice(0, 4), title, location: [...new Set(cities)].join(' & ') + ', ' + state };
+const byId = new Map(shows.map(show => [show.id, show]));
+export const appearances = selections.flatMap(({ ids, title, state }) => {
+  const active = ids.map(id => byId.get(id)).filter(show => show !== undefined);
+  if (!active.length) return [];
+  const cities = new Set(active.map(show => show.city));
+  return [{ year: active[0].date.slice(0, 4), title, location: [...cities].join(' & ') + ', ' + state }];
 });

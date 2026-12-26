@@ -1,13 +1,14 @@
 ---
 import ActionMark from './ActionMark.astro';
 import world from '../assets/world-land.svg?url';
-import { cityLocations } from '../data/city-locations';
 import { snapshot, shows } from '../data/schedule';
 
-const cityNames = new Map(shows.map(show => [show.city.toLowerCase(), show.city]));
-const entries = [...cityNames].map(([key, name]) => ({
-  key, name, count: snapshot.cities.get(key)?.count ?? 0, first: snapshot.cities.get(key)?.first,
-})).sort((a,b) => b.count - a.count || a.key.localeCompare(b.key));
+const cities = new Map(shows.map(({ city, location }) => [city.toLowerCase(), { name: city, location }]));
+const entries = [...cities].map(([key, { name, location }]) => {
+  const archive = snapshot.cities.get(key);
+  const href = archive ? `#show-${archive.first}` : '#archive';
+  return { key, name, location, count: archive?.count ?? 0, href };
+}).sort((a,b) => b.count - a.count || a.key.localeCompare(b.key));
 ---
 <div id="map" class="tour-atlas" hidden={!snapshot.archive.length}>
   <div class="atlas-info">
@@ -18,7 +19,7 @@ const entries = [...cityNames].map(([key, name]) => ({
     </dl>
     <ul class="city-index" aria-label="Shows by city">
       {entries.map((city) => (
-        <li data-map-city={city.key} hidden={!city.count}><a href={`#show-${city.first}`} data-select-city={city.key}>{city.name}<span>{city.count}</span></a></li>
+        <li data-map-city={city.key} hidden={!city.count}><a href={city.href} data-select-city={city.key}>{city.name}<span>{city.count}</span></a></li>
       ))}
     </ul>
     <a class="archive-jump" href="#archive"><ActionMark name="archive" />View archive</a>
@@ -38,12 +39,11 @@ const entries = [...cityNames].map(([key, name]) => ({
       <rect width="720" height="360" fill="url(#graticule)" pointer-events="none" />
       {entries.map((city) => {
         const key = city.key;
-        const coordinates = Object.hasOwn(cityLocations, key) && cityLocations[key];
-        if (!coordinates) return null;
-        const x = 2 * (coordinates[0] + 180);
-        const y = 2 * (90 - coordinates[1]);
+        const { latitude, longitude } = city.location;
+        const x = 2 * (longitude + 180);
+        const y = 2 * (90 - latitude);
         return <g data-map-city={key} data-empty-city={!city.count || undefined} transform={`translate(${x} ${y})`}>
-          <a href={`#show-${city.first}`} data-select-city={city.key} data-x={x} data-y={y}
+          <a href={city.href} data-select-city={city.key} data-x={x} data-y={y}
           aria-label={`${city.name}, ${city.count} archived shows`}>
           <title>{city.name} · {city.count}</title>
           <circle class="pulse" r="9" /><circle class="pin" r="2.8" />

@@ -52,7 +52,7 @@ import { clocks } from '../data/schedule';
         if (count) count.textContent = String(city.count);
         const title = link.querySelector('title');
         if (title) {
-          title.textContent = `${clocks[city.first].city} · ${city.count}`;
+          title.textContent = `${city.name} · ${city.count}`;
           link.setAttribute('aria-label', title.textContent);
         }
       }

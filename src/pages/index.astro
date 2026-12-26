@@ -13,7 +13,7 @@ import starPortrait from '../assets/stage/portrait-4-cut.webp';
 import Starlight from '../components/Starlight.astro';
 import Hero from '../components/Hero.astro';
 import ShowList from '../components/ShowList.astro';
-import { snapshot, shows } from '../data/schedule';
+import { snapshot } from '../data/schedule';
 import { artist } from '../data/site';
 
 const featuredRelease = await getEntry('releases', 'the-dark-side-of-the-moon');
@@ -68,7 +68,7 @@ const jsonLd = {
         <h2 id="next-heading">Upcoming Shows</h2>
         <a href="/live/#upcoming"><ActionMark name="calendar" />Full schedule</a>
       </div>
-      <ShowList group="upcoming" limit={3} shows={snapshot.upcoming.map(s => shows[s.id])} />
+      <ShowList group="upcoming" limit={3} shows={snapshot.upcoming} />
     </section>
     {featuredRelease && <ReleaseFeature release={featuredRelease} />}
   </main>

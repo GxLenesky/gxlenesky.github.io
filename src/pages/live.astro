@@ -7,7 +7,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TourMap from '../components/TourMap.astro';
 import ShowList from '../components/ShowList.astro';
-import { snapshot, shows } from '../data/schedule';
+import { snapshot } from '../data/schedule';
 ---
 <BaseLayout title="Live & Tour — Mizuki Seika" description="Upcoming shows and past performances by Mizuki Seika.">
   <Header />
@@ -21,7 +21,7 @@ import { snapshot, shows } from '../data/schedule';
           <a href="#archive"><ActionMark name="archive" />Archive</a>
         </nav>
       </header>
-      <ShowList group="upcoming" shows={snapshot.upcoming.map(s => shows[s.id])} />
+      <ShowList group="upcoming" shows={snapshot.upcoming} />
       <p data-empty="upcoming" hidden={snapshot.upcoming.length > 0} class="empty-list">No upcoming shows announced.</p>
     </section>
     <TourMap />
@@ -31,7 +31,7 @@ import { snapshot, shows } from '../data/schedule';
         <p class="archive-selection" role="status"></p>
         <button class="clear-city" type="button" hidden>All cities</button>
       </div>
-      <ShowList group="archive" shows={snapshot.archive.map(s => shows[s.id])} />
+      <ShowList group="archive" shows={snapshot.archive} />
       <p data-empty="archive" hidden={snapshot.archive.length > 0} class="empty-list">No archive entries published yet.</p>
       <nav class="pagination" aria-label="Performance archive pages" hidden></nav>
     </section>
@@ -125,9 +125,11 @@ import { snapshot, shows } from '../data/schedule';
   });
   document.addEventListener('archive-filter', event => {
     const next = (event as CustomEvent<typeof filter>).detail;
-    if (next.city !== filter.city) page = 1;
+    const changed = next.city !== filter.city;
+    if (changed) page = 1;
     filter = next;
-    render();
+    // At midnight a new archive row may push the linked show to a later page.
+    render(changed ? null : document.getElementById(location.hash.slice(1)));
   });
 
   // Direct links to old shows must reveal their page even when it was hidden.
